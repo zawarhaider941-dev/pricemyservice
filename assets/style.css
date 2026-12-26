@@ -82,3 +82,21 @@ footer.site li{margin:.3rem 0}
   .result{background:#fff;color:#000;border:1px solid #999}
   .result h2,.note,.headline-label{color:#000}
 }
+/* PriceMyService forest green warm cream redesign */
+:root{--ink:#17352a;--muted:#5d6f66;--line:#ddd3c2;--bg:#f7f1e5;--card:#fffaf1;--brand:#174d38;--brand-dark:#0f3828;--accent:#b7792b;--soft:#e8efe5;--radius:20px}
+body{background:linear-gradient(180deg,#fbf6ea,#f3ead9)}
+header.site{background:rgba(255,250,241,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;letter-spacing:-.02em}.logo span{color:var(--accent)}
+.hero{background:radial-gradient(circle at 85% 10%,#d9e8d7,transparent 38%),linear-gradient(135deg,#174d38,#0f3828);color:#fff8ec;border-radius:28px;padding:3rem;margin-top:1.4rem;box-shadow:0 24px 60px rgba(23,77,56,.22)}
+.hero .lede{color:#e9ddc8}.hero .eyebrow{color:#e6bd78}.hero .btn{background:#e6bd78;color:#17352a}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.02em}
+.card,.panel,details{box-shadow:0 10px 30px rgba(23,53,42,.07)}
+.card{transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(23,53,42,.12)}
+.tag{background:#e8efe5;color:#174d38}
+.result{background:linear-gradient(160deg,#174d38,#0d2f22);border-color:#174d38}
+.headline{color:#f2c979}.headline-label,.note{color:#e9ddc8}.rows{border-color:#35614e}.rows li{border-color:#35614e}
+input[type=number],select{border-radius:12px;border-color:#cfc3ad;background:#fffdf8}
+.btn{border-radius:999px;background:var(--brand)}
+.formula{background:#eef3ea;border:1px solid #d5dfd2}
+footer.site{background:#102f24;color:#e9ddc8}footer.site h3{color:#fff8ec}footer.site a{color:#f2c979}
+@media(max-width:760px){.hero{padding:1.6rem;border-radius:22px}.grid{grid-template-columns:1fr}}

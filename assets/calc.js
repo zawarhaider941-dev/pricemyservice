@@ -31,7 +31,7 @@
     cake: function (i) {
       var ingredients = num(i.ingredients, "Ingredient cost");
       var packaging = num(i.packaging, "Packaging cost");
-      var labor = num(i.laborHours, "Labour hours") * num(i.hourlyRate, "Hourly rate");
+      var labor = num(i.laborHours, "Labor hours") * num(i.hourlyRate, "Hourly rate");
       var overheadRate = pct(i.overhead, "Overhead");
       var margin = pct(i.margin, "Profit margin");
       var servings = positive(i.servings, "Servings");
@@ -45,7 +45,7 @@
         rows: [
           money("Ingredients", ingredients),
           money("Packaging", packaging),
-          money("Labour", labor),
+          money("Labor", labor),
           money("Overhead", overhead),
           money("Total cost", cost),
           money("Profit included in price", price - cost),
@@ -67,7 +67,7 @@
         headlineLabel: "Suggested service price",
         headline: price,
         rows: [
-          money("Stylist labour", labor),
+          money("Stylist labor", labor),
           money("Products used", products),
           money("Chair and overhead time", overhead),
           money("Total cost per service", cost),
@@ -104,7 +104,7 @@
     },
 
     plumber: function (i) {
-      var laborCharge = num(i.laborHours, "Labour hours") * num(i.hourlyRate, "Hourly charge rate");
+      var laborCharge = num(i.laborHours, "Labor hours") * num(i.hourlyRate, "Hourly charge rate");
       var partsCost = num(i.partsCost, "Parts cost");
       var partsBilled = partsCost * (1 + num(i.partsMarkup, "Parts markup") / 100);
       var callout = num(i.calloutFee, "Callout fee");
@@ -118,7 +118,7 @@
         headlineLabel: "Flat-rate price to quote",
         headline: price,
         rows: [
-          money("Labour charge", laborCharge),
+          money("Labor charge", laborCharge),
           money("Parts billed (with markup)", partsBilled),
           money("Callout fee", callout),
           money("Overhead", overhead),
@@ -133,7 +133,7 @@
       var units = positive(i.units, "Units per batch");
       var ingredients = num(i.batchIngredients, "Batch ingredient cost");
       var packaging = units * num(i.packagingPerUnit, "Packaging per unit");
-      var labor = num(i.laborHours, "Labour hours") * num(i.hourlyRate, "Hourly rate");
+      var labor = num(i.laborHours, "Labor hours") * num(i.hourlyRate, "Hourly rate");
       var overheadRate = pct(i.overhead, "Overhead");
       var margin = pct(i.margin, "Profit margin");
       var base = ingredients + packaging + labor;
@@ -146,7 +146,7 @@
         rows: [
           money("Batch ingredients", ingredients),
           money("Batch packaging", packaging),
-          money("Batch labour", labor),
+          money("Batch labor", labor),
           money("Batch overhead", overhead),
           money("Total batch cost", batchCost),
           money("Cost per item", batchCost / units),
@@ -161,7 +161,7 @@
       var ingredient = num(i.ingredientCost, "Ingredient cost per dish");
       var wasteRate = num(i.waste, "Waste allowance") / 100;
       var adjustedIngredient = ingredient * (1 + wasteRate);
-      var labor = num(i.laborPerDish, "Labour per dish");
+      var labor = num(i.laborPerDish, "Labor per dish");
       var overhead = num(i.overheadPerDish, "Overhead per dish");
       var target = pct(i.targetFoodCost, "Target food cost");
       if (target <= 0) throw new Error("Target food cost must be greater than zero.");
@@ -172,13 +172,13 @@
         headline: price,
         rows: [
           money("Ingredient cost after waste", adjustedIngredient),
-          money("Labour per dish", labor),
+          money("Labor per dish", labor),
           money("Overhead per dish", overhead),
           money("Total cost per dish", totalCost),
           money("Gross profit per dish", price - totalCost),
           plain("Gross margin", price > 0 ? ((price - totalCost) / price) * 100 : 0, "%")
         ],
-        note: "The price comes from your food-cost target. Always check that labour and overhead still leave a profit."
+        note: "The price comes from your food-cost target. Always check that labor and overhead still leave a profit."
       };
     },
 
