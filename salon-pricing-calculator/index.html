@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- CONFIG: canonical/OG/sitemap URLs use the placeholder domain https://pricemyservice.app - replace it with the real domain before launch. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Pricing Calculator - Free Online Tool</title>
+<meta name="description" content="Free salon pricing calculator. Price haircuts, colour and beauty services from stylist time, product cost, chair overhead and profit margin.">
+<link rel="canonical" href="https://pricemyservice.app/salon-pricing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salon Pricing Calculator - Free Online Tool">
+<meta property="og:description" content="Free salon pricing calculator. Price haircuts, colour and beauty services from stylist time, product cost, chair overhead and profit margin.">
+<meta property="og:url" content="https://pricemyservice.app/salon-pricing-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Salon Pricing Calculator", "url": "https://pricemyservice.app/salon-pricing-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free salon pricing calculator. Price haircuts, colour and beauty services from stylist time, product cost, chair overhead and profit margin.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out overhead per chair hour?", "acceptedAnswer": {"@type": "Answer", "text": "Add a month of running costs such as rent, utilities, laundry, insurance and software. Then divide by the number of chair hours actually booked that month. The result is what each booked hour must contribute before profit."}}, {"@type": "Question", "name": "Should every stylist charge the same price?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Experience, speed, demand and rebooking rates differ, and clients understand tiered pricing when it is explained clearly. Just make sure even the lowest tier still covers its own costs."}}, {"@type": "Question", "name": "How often should salon prices change?", "acceptedAnswer": {"@type": "Answer", "text": "Review them whenever wages, rent or product prices move, and at least once a year. Small regular adjustments are easier for clients to accept than one large jump after years of standing still."}}, {"@type": "Question", "name": "What profit margin should a salon aim for?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your costs and how full the diary is, so treat any single figure with caution. Use the calculator to test margins against your real numbers and see what each service contributes after all costs."}}, {"@type": "Question", "name": "Do I include consultation time in the duration?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Consultation, patch tests, cleanup and notes are part of delivering the service. If they are not in the duration, they are unpaid minutes taken from the next client."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Salon Pricing Calculator", "item": "https://pricemyservice.app/salon-pricing-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="../">Local Service <span>Pricing Tools</span></a>
+<nav class="main" aria-label="Main">
+<a href="../">Home</a><a href="../#tools">Tools</a><a href="../about/">About</a><a href="../contact/">Contact</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; Salon Pricing Calculator</nav>
+<h1>Salon Pricing Calculator</h1>
+<p class="lede">A salon service sells time in a chair, and that chair costs money whether it is booked or empty. Rent, utilities, laundry, booking software and reception all have to be recovered from the hours that are actually sold. This calculator prices one service from the minutes it takes, what the stylist is paid, the products used and the overhead of keeping the chair open, then adds a profit margin on top.</p>
+
+<section class="calc" aria-label="Calculator">
+<form class="panel" data-calc="salon">
+<h2>Enter your numbers</h2>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency" name="currency">
+<option value="USD" selected>USD ($)</option><option value="PKR">PKR (Rs)</option>
+<option value="EUR">EUR (&euro;)</option><option value="GBP">GBP (&pound;)</option>
+</select><p class="help">Enter every amount in the currency you select. The calculator changes the symbol only and does not convert amounts.</p></div>
+<div class="field"><label for="f-durationMinutes">Service duration (minutes)</label>
+<input type="number" id="f-durationMinutes" name="durationMinutes" value="90" step="5" min="0" inputmode="decimal">
+<p class="help">Chair time from start to finish, including consultation and cleanup.</p></div>
+<div class="field"><label for="f-hourlyPay">Stylist hourly pay</label>
+<input type="number" id="f-hourlyPay" name="hourlyPay" value="20" step="0.01" min="0" inputmode="decimal">
+<p class="help">What the stylist earns per hour, or your own hourly rate if you work solo.</p></div>
+<div class="field"><label for="f-productCost">Product cost per service</label>
+<input type="number" id="f-productCost" name="productCost" value="8" step="0.01" min="0" inputmode="decimal">
+<p class="help">Colour, foils, gloves, shampoo and other products used on this client.</p></div>
+<div class="field"><label for="f-overheadPerHour">Overhead per chair hour</label>
+<input type="number" id="f-overheadPerHour" name="overheadPerHour" value="12" step="0.01" min="0" inputmode="decimal">
+<p class="help">Monthly running costs divided by booked chair hours in that month.</p></div>
+<div class="field"><label for="f-margin">Profit margin (%)</label>
+<input type="number" id="f-margin" name="margin" value="25" step="0.5" min="0" inputmode="decimal">
+<p class="help">Profit as a share of the final service price.</p></div>
+
+<p class="small">The starting values are an example so you can see how the calculator works. Replace them with your own real costs before quoting anyone.</p>
+<div class="btnrow"><button class="btn" type="submit">Calculate</button>
+<button class="btn" type="button" id="reset-btn" style="background:#52606d">Reset to example</button></div>
+</form>
+<div class="panel result" aria-live="polite">
+<h2>Your result</h2>
+<p class="headline-label" id="result-label">Result</p>
+<p class="headline" id="result-headline">-</p>
+<p class="error" id="result-error" hidden></p>
+<ul class="rows" id="result-rows"></ul>
+<p class="note" id="result-note"></p>
+<div class="btnrow"><button class="btn ghost" type="button" id="copy-btn">Copy result</button></div>
+</div>
+</section>
+
+<h2>How to use this calculator</h2>
+<p>Start with the costs you can prove from receipts, supplier invoices or your own time records: service duration (minutes), stylist hourly pay, product cost per service, overhead per chair hour and the remaining fields in the form. Enter them exactly as they are, even if the result looks higher than you expected. A calculator can only protect you if the inputs are honest, and quietly lowering an input to make the price look friendlier simply moves the loss from the quote into your own pocket. Once the result appears, read the breakdown line by line and ask whether each line would still be covered if the job took a little longer or cost a little more than planned. If one line is missing entirely, add it through the closest matching field before you quote. Finally, round the final figure to a clean price at or above the calculated amount, and write down what is included so the customer and you share the same understanding.</p>
+
+<h2>Why guessing the price of a salon service fails</h2>
+<p>Most underpricing does not come from bad maths. It comes from invisible costs. Time spent messaging, travelling, cleaning, ordering and fixing small problems rarely appears on an invoice, yet it is real work that someone has to pay for. The same is true of equipment wear, software, insurance, rent and the quiet weeks when work is slow. When a price is guessed, those costs do not disappear; they are paid out of the owner's income instead. Building the price from named lines, as this calculator does, turns a vague feeling into a decision you can defend. You can see which line is large, which line can be reduced, and where a discount would actually come from. That clarity also makes customer conversations easier, because you can explain what the price includes without apologising for it.</p>
+
+<h2>The formula, step by step</h2>
+<div class="formula">Service hours = duration in minutes / 60
+Labour cost = service hours x stylist hourly pay
+Overhead cost = service hours x overhead per chair hour
+Total cost = labour + products + overhead
+Service price = total cost / (1 - profit margin %)</div>
+<p>The order matters. Direct costs come first, because they belong to this specific job. Overheads and running costs come next, because every job must carry its share of keeping the business open. Profit comes last and is calculated as a share of the final price where a margin is used, which is why division appears in the formula instead of simple addition. If you change only one input at a time and watch the breakdown, you will quickly learn which cost drives your price the most. That is usually the line worth negotiating with suppliers, improving with better process, or explaining most carefully to customers.</p>
+
+<h2>Worked example</h2>
+<p>Example only: a colour service takes 90 minutes, which is 1.5 hours. The stylist is paid 20 per hour, so labour is 30. Products cost 8, and overhead at 12 per chair hour adds 18. The total cost of the service is 56.</p><p>With a 25 percent profit margin, the price is 56 divided by 0.75, which is about 74.67. The profit inside that price is about 18.67, and the chair earns roughly 49.78 for each hour it is occupied. If that hourly figure feels low against your rent, the service is priced too cheaply or taking too long.</p>
+<p>Use the example as a map, not as a price to copy. Your costs, speed and local conditions are different, and the same formula with your numbers may produce a higher or lower figure. Both outcomes are useful. A higher figure tells you what sustainable work really costs, and a lower figure, built from genuinely lower costs, is a real competitive advantage rather than an accident.</p>
+
+<h2>What affects the price most</h2>
+<h3>Time in the chair</h3><p>Minutes are the main driver of salon pricing. A service that runs 30 minutes over quietly eats the profit of the next appointment as well.</p><h3>Product usage</h3><p>Colour, treatment and extension services can carry heavy product costs. Weigh or measure what a service really uses instead of guessing from the bottle price.</p><h3>Stylist experience</h3><p>A senior stylist who works faster and rebooks clients can justify a higher price than a junior. Price the person and the result, not only the service name.</p><h3>Empty chair time</h3><p>Overhead per hour should be based on booked hours, not opening hours. Gaps in the diary raise the true cost of every service you do sell.</p>
+
+<h2>Common pricing mistakes to avoid</h2>
+<h3>1. Pricing from the salon down the road</h3><p>Their rent, wages and product deals are different. Matching their menu price without matching their costs is a fast way to lose money on every client.</p><h3>2. Ignoring product cost</h3><p>A tube of colour looks cheap until foils, developer, gloves, toner and backwash products are counted. Small consumables add up across a full column of clients.</p><h3>3. Letting services overrun</h3><p>If a 60 minute service regularly takes 90 minutes, the price is wrong or the booking slot is wrong. Track real timings for a week and price from the truth.</p><h3>4. No margin after wages</h3><p>Paying the stylist is not the same as the salon making money. Without a margin, one quiet week or broken dryer puts the business into loss.</p><h3>5. Discounting peak hours</h3><p>Discounts make sense to fill empty off peak chairs. Cutting prices at times clients already want to book simply gives away profit you had already earned.</p>
+
+<h2>Before you quote: a short checklist</h2>
+<p>Check that every input came from a real cost or a timed record rather than a hope. Check that your own time is paid at a rate you would accept from an employer. Check that overhead, fees and waste have a line somewhere in the calculation, even if the line is small. Check what happens to profit if the job takes twenty percent longer than planned, because some jobs will. Then decide your floor price, the lowest figure you can accept without losing money, before any negotiation begins. If a customer asks for less, you can reduce scope, change materials or adjust timing with open eyes instead of silently cutting your own pay. Keep a record of the quote and the final cost afterwards; that record is what makes the next quote faster and more accurate.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How do I work out overhead per chair hour?</summary><p>Add a month of running costs such as rent, utilities, laundry, insurance and software. Then divide by the number of chair hours actually booked that month. The result is what each booked hour must contribute before profit.</p></details><details><summary>Should every stylist charge the same price?</summary><p>Not necessarily. Experience, speed, demand and rebooking rates differ, and clients understand tiered pricing when it is explained clearly. Just make sure even the lowest tier still covers its own costs.</p></details><details><summary>How often should salon prices change?</summary><p>Review them whenever wages, rent or product prices move, and at least once a year. Small regular adjustments are easier for clients to accept than one large jump after years of standing still.</p></details><details><summary>What profit margin should a salon aim for?</summary><p>It depends on your costs and how full the diary is, so treat any single figure with caution. Use the calculator to test margins against your real numbers and see what each service contributes after all costs.</p></details><details><summary>Do I include consultation time in the duration?</summary><p>Yes. Consultation, patch tests, cleanup and notes are part of delivering the service. If they are not in the duration, they are unpaid minutes taken from the next client.</p></details>
+
+<h2>Related pricing tools</h2>
+<div class="grid"><article class="card"><span class="tag">Home services</span><h3><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></h3><p>Free house cleaning pricing calculator. Build a clear quote from home size, rate per square foot, extra rooms, extras, travel and discount.</p><a class="go" href="../cleaning-pricing-calculator/">Open calculator</a></article><article class="card"><span class="tag">Trades</span><h3><a href="../plumber-flat-rate-calculator/">Plumber Flat-Rate Calculator</a></h3><p>Free plumber flat-rate calculator. Build a fixed job price from labour hours, parts cost and markup, callout fee, overhead and profit margin.</p><a class="go" href="../plumber-flat-rate-calculator/">Open calculator</a></article><article class="card"><span class="tag">Baking</span><h3><a href="../bakery-pricing-calculator/">Bakery Pricing Calculator</a></h3><p>Free bakery pricing calculator. Price bread, pastries and baked goods per item from batch ingredients, packaging, labour, overhead and margin.</p><a class="go" href="../bakery-pricing-calculator/">Open calculator</a></article></div>
+
+<div class="notice"><p><strong>About this tool.</strong> Built by Zawar Haider, a web designer based in Multan, Pakistan. See the <a href="../about/">about page</a> or visit <a href="https://zawar.me/">zawar.me</a>. This calculator uses only the numbers you enter. It does not claim any market price, average or statistic, and every worked example on this page is labelled as an example.</p></div>
+</main>
+<footer class="site"><div class="wrap footer-grid">
+<div><h3>Local Service Pricing Tools</h3>
+<p>Free calculators that build prices from your own costs. No sign up, no invented market prices, and every example is labelled as an example.</p>
+<p>Built by Zawar Haider, web designer in Multan, Pakistan. Portfolio: <a href="https://zawar.me/">zawar.me</a></p></div>
+<div><h3>All tools</h3><ul><li><a href="../cake-pricing-calculator/">Cake Pricing Calculator</a></li><li><a href="../salon-pricing-calculator/">Salon Pricing Calculator</a></li><li><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></li><li><a href="../plumber-flat-rate-calculator/">Plumber Flat-Rate Calculator</a></li><li><a href="../bakery-pricing-calculator/">Bakery Pricing Calculator</a></li><li><a href="../restaurant-menu-pricing-calculator/">Restaurant Menu Pricing Calculator</a></li><li><a href="../dental-treatment-cost-estimator/">Dental Treatment Cost Estimator</a></li><li><a href="../toy-store-pricing-calculator/">Toy Store Pricing and Margin Calculator</a></li><li><a href="../commercial-cleaning-quote-calculator/">Commercial Cleaning Quote Calculator</a></li><li><a href="../freelancer-hourly-rate-calculator/">Freelancer Hourly Rate Calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../">Home</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../contact/">Contact</a></li>
+</ul><p class="small">Calculations run in your browser. Amounts are shown in the currency you select; no currency conversion is performed.</p></div>
+</div></footer>
+<script src="../assets/calc.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- CONFIG: canonical/OG/sitemap URLs use the placeholder domain https://pricemyservice.app - replace it with the real domain before launch. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancer Hourly Rate Calculator - Free Online Tool</title>
+<meta name="description" content="Free freelancer hourly rate calculator. Work out the rate you need from income target, business costs, tax reserve, billable hours and working weeks.">
+<link rel="canonical" href="https://pricemyservice.app/freelancer-hourly-rate-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freelancer Hourly Rate Calculator - Free Online Tool">
+<meta property="og:description" content="Free freelancer hourly rate calculator. Work out the rate you need from income target, business costs, tax reserve, billable hours and working weeks.">
+<meta property="og:url" content="https://pricemyservice.app/freelancer-hourly-rate-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Freelancer Hourly Rate Calculator", "url": "https://pricemyservice.app/freelancer-hourly-rate-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free freelancer hourly rate calculator. Work out the rate you need from income target, business costs, tax reserve, billable hours and working weeks.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many billable hours should I assume?", "acceptedAnswer": {"@type": "Answer", "text": "Track a few normal weeks and count only hours a client pays for. Many freelancers find the billable share is well below total working time, and using the real figure is what makes the rate work."}}, {"@type": "Question", "name": "Should I charge hourly or per project?", "acceptedAnswer": {"@type": "Answer", "text": "Use the hourly rate as your internal floor either way. For project pricing, estimate the hours honestly, multiply by your rate, and add room for revisions and risk."}}, {"@type": "Question", "name": "What tax reserve percentage should I use?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your country, income level and business structure, so this calculator cannot choose it for you. Use guidance from a qualified tax professional and update the percentage as your income changes."}}, {"@type": "Question", "name": "How do I raise rates with existing clients?", "acceptedAnswer": {"@type": "Answer", "text": "Give notice, explain briefly that costs and demand have changed, and apply the new rate from a clear date or to new work. Clients who value the work usually prefer honesty to surprises."}}, {"@type": "Question", "name": "What if the calculated rate feels too high for my market?", "acceptedAnswer": {"@type": "Answer", "text": "Then one of the inputs must move: a lower income target, fewer costs, more billable hours, a different niche or stronger skills that justify the rate. The calculator shows exactly which lever you are pulling."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Freelancer Hourly Rate Calculator", "item": "https://pricemyservice.app/freelancer-hourly-rate-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="../">Local Service <span>Pricing Tools</span></a>
+<nav class="main" aria-label="Main">
+<a href="../">Home</a><a href="../#tools">Tools</a><a href="../about/">About</a><a href="../contact/">Contact</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; Freelancer Hourly Rate Calculator</nav>
+<h1>Freelancer Hourly Rate Calculator</h1>
+<p class="lede">Freelancers often pick an hourly rate by looking at what others charge, then wonder why a full diary still leaves them short. The missing pieces are unpaid hours, holidays, business costs and tax. This calculator starts from the monthly income you actually want, adds costs and a tax reserve, then divides by the billable hours you can realistically sell in a year.</p>
+
+<section class="calc" aria-label="Calculator">
+<form class="panel" data-calc="freelancer">
+<h2>Enter your numbers</h2>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency" name="currency">
+<option value="USD" selected>USD ($)</option><option value="PKR">PKR (Rs)</option>
+<option value="EUR">EUR (&euro;)</option><option value="GBP">GBP (&pound;)</option>
+</select><p class="help">Enter every amount in the currency you select. The calculator changes the symbol only and does not convert amounts.</p></div>
+<div class="field"><label for="f-monthlyTarget">Monthly income target</label>
+<input type="number" id="f-monthlyTarget" name="monthlyTarget" value="3000" step="50" min="0" inputmode="decimal">
+<p class="help">What you want to take home each month before personal spending.</p></div>
+<div class="field"><label for="f-monthlyCosts">Monthly business costs</label>
+<input type="number" id="f-monthlyCosts" name="monthlyCosts" value="400" step="10" min="0" inputmode="decimal">
+<p class="help">Software, hardware, workspace, insurance and other running costs.</p></div>
+<div class="field"><label for="f-taxReserve">Tax reserve (%)</label>
+<input type="number" id="f-taxReserve" name="taxReserve" value="20" step="1" min="0" inputmode="decimal">
+<p class="help">Share of gross income you set aside for tax. Use your own situation.</p></div>
+<div class="field"><label for="f-billableHoursPerWeek">Billable hours per week</label>
+<input type="number" id="f-billableHoursPerWeek" name="billableHoursPerWeek" value="25" step="1" min="0" inputmode="decimal">
+<p class="help">Hours clients actually pay for, not total hours worked.</p></div>
+<div class="field"><label for="f-workingWeeks">Working weeks per year</label>
+<input type="number" id="f-workingWeeks" name="workingWeeks" value="48" step="1" min="0" inputmode="decimal">
+<p class="help">Weeks you work after holidays and time off.</p></div>
+<div class="field"><label for="f-buffer">Safety buffer (%)</label>
+<input type="number" id="f-buffer" name="buffer" value="10" step="1" min="0" inputmode="decimal">
+<p class="help">Extra cushion for quiet periods, late payments and gaps.</p></div>
+
+<p class="small">The starting values are an example so you can see how the calculator works. Replace them with your own real costs before quoting anyone.</p>
+<div class="btnrow"><button class="btn" type="submit">Calculate</button>
+<button class="btn" type="button" id="reset-btn" style="background:#52606d">Reset to example</button></div>
+</form>
+<div class="panel result" aria-live="polite">
+<h2>Your result</h2>
+<p class="headline-label" id="result-label">Result</p>
+<p class="headline" id="result-headline">-</p>
+<p class="error" id="result-error" hidden></p>
+<ul class="rows" id="result-rows"></ul>
+<p class="note" id="result-note"></p>
+<div class="btnrow"><button class="btn ghost" type="button" id="copy-btn">Copy result</button></div>
+</div>
+</section>
+
+<h2>How to use this calculator</h2>
+<p>Start with the costs you can prove from receipts, supplier invoices or your own time records: monthly income target, monthly business costs, tax reserve (%), billable hours per week and the remaining fields in the form. Enter them exactly as they are, even if the result looks higher than you expected. A calculator can only protect you if the inputs are honest, and quietly lowering an input to make the price look friendlier simply moves the loss from the quote into your own pocket. Once the result appears, read the breakdown line by line and ask whether each line would still be covered if the job took a little longer or cost a little more than planned. If one line is missing entirely, add it through the closest matching field before you quote. Finally, round the final figure to a clean price at or above the calculated amount, and write down what is included so the customer and you share the same understanding.</p>
+
+<h2>Why guessing the price of your freelance hour fails</h2>
+<p>Most underpricing does not come from bad maths. It comes from invisible costs. Time spent messaging, travelling, cleaning, ordering and fixing small problems rarely appears on an invoice, yet it is real work that someone has to pay for. The same is true of equipment wear, software, insurance, rent and the quiet weeks when work is slow. When a price is guessed, those costs do not disappear; they are paid out of the owner's income instead. Building the price from named lines, as this calculator does, turns a vague feeling into a decision you can defend. You can see which line is large, which line can be reduced, and where a discount would actually come from. That clarity also makes customer conversations easier, because you can explain what the price includes without apologising for it.</p>
+
+<h2>The formula, step by step</h2>
+<div class="formula">Annual amount needed = (monthly target + monthly costs) x 12
+Gross income needed = annual amount / (1 - tax reserve %)
+Billable hours per year = billable hours per week x working weeks
+Base rate = gross income needed / billable hours per year
+Hourly rate = base rate x (1 + safety buffer %)</div>
+<p>The order matters. Direct costs come first, because they belong to this specific job. Overheads and running costs come next, because every job must carry its share of keeping the business open. Profit comes last and is calculated as a share of the final price where a margin is used, which is why division appears in the formula instead of simple addition. If you change only one input at a time and watch the breakdown, you will quickly learn which cost drives your price the most. That is usually the line worth negotiating with suppliers, improving with better process, or explaining most carefully to customers.</p>
+
+<h2>Worked example</h2>
+<p>Example only: a freelancer wants 3,000 per month and has 400 of monthly business costs, so the annual amount needed is 3,400 multiplied by 12, which is 40,800. With a 20 percent tax reserve, gross income needed is 40,800 divided by 0.80, which is 51,000.</p><p>At 25 billable hours per week across 48 working weeks, there are 1,200 billable hours in the year. The base rate is 51,000 divided by 1,200, which is 42.50 per hour. Adding a 10 percent safety buffer gives a charge rate of 46.75 per hour, or 374 for an eight hour day.</p>
+<p>Use the example as a map, not as a price to copy. Your costs, speed and local conditions are different, and the same formula with your numbers may produce a higher or lower figure. Both outcomes are useful. A higher figure tells you what sustainable work really costs, and a lower figure, built from genuinely lower costs, is a real competitive advantage rather than an accident.</p>
+
+<h2>What affects the price most</h2>
+<h3>Billable versus worked hours</h3><p>Emails, proposals, invoicing and marketing are real work that clients do not pay for directly. Your rate must carry those hours, which is why billable hours are the honest denominator.</p><h3>Holidays and sick days</h3><p>A rate built on 52 working weeks collapses the first time you take a break. Counting realistic working weeks spreads income across the whole year.</p><h3>Business costs</h3><p>Software, hardware replacement, workspace and insurance are part of earning. Leaving them out means your income target quietly pays the business bills.</p><h3>Tax reserve</h3><p>Setting tax aside as a share of gross income avoids the shock of a bill with no money behind it. Use a percentage that fits your own tax situation and advice.</p>
+
+<h2>Common pricing mistakes to avoid</h2>
+<h3>1. Copying another freelancer&#x27;s rate</h3><p>Their costs, tax, speed and income target are not yours. A copied rate can keep you fully booked and still short of money every month.</p><h3>2. Counting every working hour as billable</h3><p>Almost nobody bills forty hours a week, every week. Admin and business development always take a share, and pretending otherwise understates the rate you need.</p><h3>3. Forgetting holidays</h3><p>If the rate assumes no time off, every holiday becomes unpaid in the worst way. Build rest into the working weeks figure from the start.</p><h3>4. No buffer for quiet periods</h3><p>Projects end and payments arrive late. A small buffer in the rate turns those gaps from emergencies into manageable pauses.</p><h3>5. Never raising the rate</h3><p>Costs and skills both grow. Review the rate whenever your income target, costs or billable hours change, and let existing clients know in good time.</p>
+
+<h2>Before you quote: a short checklist</h2>
+<p>Check that every input came from a real cost or a timed record rather than a hope. Check that your own time is paid at a rate you would accept from an employer. Check that overhead, fees and waste have a line somewhere in the calculation, even if the line is small. Check what happens to profit if the job takes twenty percent longer than planned, because some jobs will. Then decide your floor price, the lowest figure you can accept without losing money, before any negotiation begins. If a customer asks for less, you can reduce scope, change materials or adjust timing with open eyes instead of silently cutting your own pay. Keep a record of the quote and the final cost afterwards; that record is what makes the next quote faster and more accurate.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How many billable hours should I assume?</summary><p>Track a few normal weeks and count only hours a client pays for. Many freelancers find the billable share is well below total working time, and using the real figure is what makes the rate work.</p></details><details><summary>Should I charge hourly or per project?</summary><p>Use the hourly rate as your internal floor either way. For project pricing, estimate the hours honestly, multiply by your rate, and add room for revisions and risk.</p></details><details><summary>What tax reserve percentage should I use?</summary><p>It depends on your country, income level and business structure, so this calculator cannot choose it for you. Use guidance from a qualified tax professional and update the percentage as your income changes.</p></details><details><summary>How do I raise rates with existing clients?</summary><p>Give notice, explain briefly that costs and demand have changed, and apply the new rate from a clear date or to new work. Clients who value the work usually prefer honesty to surprises.</p></details><details><summary>What if the calculated rate feels too high for my market?</summary><p>Then one of the inputs must move: a lower income target, fewer costs, more billable hours, a different niche or stronger skills that justify the rate. The calculator shows exactly which lever you are pulling.</p></details>
+
+<h2>Related pricing tools</h2>
+<div class="grid"><article class="card"><span class="tag">Baking</span><h3><a href="../cake-pricing-calculator/">Cake Pricing Calculator</a></h3><p>Free cake pricing calculator. Add ingredients, packaging, labour, overhead and profit margin to get a fair selling price and price per serving.</p><a class="go" href="../cake-pricing-calculator/">Open calculator</a></article><article class="card"><span class="tag">Beauty</span><h3><a href="../salon-pricing-calculator/">Salon Pricing Calculator</a></h3><p>Free salon pricing calculator. Price haircuts, colour and beauty services from stylist time, product cost, chair overhead and profit margin.</p><a class="go" href="../salon-pricing-calculator/">Open calculator</a></article><article class="card"><span class="tag">Home services</span><h3><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></h3><p>Free house cleaning pricing calculator. Build a clear quote from home size, rate per square foot, extra rooms, extras, travel and discount.</p><a class="go" href="../cleaning-pricing-calculator/">Open calculator</a></article></div>
+
+<div class="notice"><p><strong>About this tool.</strong> Built by Zawar Haider, a web designer based in Multan, Pakistan. See the <a href="../about/">about page</a> or visit <a href="https://zawar.me/">zawar.me</a>. This calculator uses only the numbers you enter. It does not claim any market price, average or statistic, and every worked example on this page is labelled as an example.</p></div>
+</main>
+<footer class="site"><div class="wrap footer-grid">
+<div><h3>Local Service Pricing Tools</h3>
+<p>Free calculators that build prices from your own costs. No sign up, no invented market prices, and every example is labelled as an example.</p>
+<p>Built by Zawar Haider, web designer in Multan, Pakistan. Portfolio: <a href="https://zawar.me/">zawar.me</a></p></div>
+<div><h3>All tools</h3><ul><li><a href="../cake-pricing-calculator/">Cake Pricing Calculator</a></li><li><a href="../salon-pricing-calculator/">Salon Pricing Calculator</a></li><li><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></li><li><a href="../plumber-flat-rate-calculator/">Plumber Flat-Rate Calculator</a></li><li><a href="../bakery-pricing-calculator/">Bakery Pricing Calculator</a></li><li><a href="../restaurant-menu-pricing-calculator/">Restaurant Menu Pricing Calculator</a></li><li><a href="../dental-treatment-cost-estimator/">Dental Treatment Cost Estimator</a></li><li><a href="../toy-store-pricing-calculator/">Toy Store Pricing and Margin Calculator</a></li><li><a href="../commercial-cleaning-quote-calculator/">Commercial Cleaning Quote Calculator</a></li><li><a href="../freelancer-hourly-rate-calculator/">Freelancer Hourly Rate Calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../">Home</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../contact/">Contact</a></li>
+</ul><p class="small">Calculations run in your browser. Amounts are shown in the currency you select; no currency conversion is performed.</p></div>
+</div></footer>
+<script src="../assets/calc.js" defer></script>
+</body>
+</html>
