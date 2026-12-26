@@ -34,4 +34,4 @@ python3 tests/validate_site.py
   amounts are never converted.
 - Calculator starting values are labelled examples, not market prices.
 - The dental estimator is cost only and gives no medical advice.
-- Author: Zawar Haider, web designer, Multan, Pakistan - https://zawar.me/
+- Author: Zawar Haider, web designer and front-end developer - https://zawar.me/
