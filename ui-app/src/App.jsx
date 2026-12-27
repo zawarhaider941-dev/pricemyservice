@@ -2053,7 +2053,7 @@ export default function App({ initialTool = 'cake' } = {}) {
           })()}
 
           <p className="text-[13px] leading-relaxed text-[#475569] max-w-3xl">
-            Amounts can be shown in <strong className="text-[#0f172a]">USD, EUR, GBP, CAD, AUD, CHF, JPY or AED</strong>.
+            Amounts can be shown in <strong className="text-[#0f172a]">USD, PKR, EUR or GBP</strong>.
             The selector changes the currency symbol only and never converts amounts, so enter every figure in the
             currency you pick. Calculations run entirely in your browser — nothing you type leaves your device.
           </p>
