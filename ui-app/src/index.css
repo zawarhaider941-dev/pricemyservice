@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body.pms-ui-ready > header.site,
+body.pms-ui-ready > footer.site { display: none !important; }
+body.pms-ui-ready .pms-fallback { display: none !important; }
+body.pms-ui-ready #main > h1 { display: none !important; }
+body.pms-ui-ready { margin: 0; background: #e2e4e8; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
