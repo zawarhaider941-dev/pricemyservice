@@ -35,3 +35,15 @@ python3 tests/validate_site.py
 - Calculator starting values are labelled examples, not market prices.
 - The dental estimator is cost only and gives no medical advice.
 - Author: Zawar Haider, web designer and front-end developer - https://zawar.me/
+
+## Live tools
+
+Free calculators at [pricemyservice.app](https://pricemyservice.app/):
+[cake pricing](https://pricemyservice.app/cake-pricing-calculator/),
+[cleaning pricing](https://pricemyservice.app/cleaning-pricing-calculator/),
+[house cleaning price](https://pricemyservice.app/house-cleaning-price-calculator/),
+[salon pricing](https://pricemyservice.app/salon-pricing-calculator/),
+[plumber flat rate](https://pricemyservice.app/plumber-flat-rate-calculator/),
+[pressure washing pricing](https://pricemyservice.app/pressure-washing-pricing-calculator/),
+[freelancer hourly rate](https://pricemyservice.app/freelancer-hourly-rate-calculator/).
+Printable asset: [cake pricing worksheet](https://pricemyservice.app/cake-pricing-worksheet/).
