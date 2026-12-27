@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Toy Store Pricing and Margin Calculator", "url": "https://pricemyservice.app/toy-store-pricing-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free toy store pricing calculator. Set retail prices from wholesale cost, shipping, packaging, platform and payment fees and desired profit margin.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is landed cost?", "acceptedAnswer": {"@type": "Answer", "text": "It is the full cost of getting one toy ready to sell: wholesale price plus its share of shipping and packaging. Pricing from landed cost prevents hidden costs from wiping out the margin."}}, {"@type": "Question", "name": "Why does the formula divide instead of add?", "acceptedAnswer": {"@type": "Answer", "text": "Because fees and margin are shares of the final selling price, not additions to cost. Dividing landed cost by what remains after those shares gives the exact price that leaves your chosen margin."}}, {"@type": "Question", "name": "What margin should a toy store aim for?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on rent, advertising, returns and how seasonal the stock is. Use the calculator to test margins product by product and check the batch profit against your real running costs."}}, {"@type": "Question", "name": "How do I price for my own shop versus a marketplace?", "acceptedAnswer": {"@type": "Answer", "text": "Run the calculator twice. Your own shop may have no platform fee but carries rent and marketing, while a marketplace charges commission. Compare profit per toy in both cases."}}, {"@type": "Question", "name": "What if the calculated price looks too high?", "acceptedAnswer": {"@type": "Answer", "text": "Then something must change: a cheaper supplier, lower shipping, simpler packaging, a smaller margin or a different product. The calculator shows which lever matters most for that toy."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Toy Store Pricing and Margin Calculator", "item": "https://pricemyservice.app/toy-store-pricing-calculator/"}]}]}</script>
+<link rel="stylesheet" href="/assets/pms-ui/pms-ui.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,8 @@
 <h1>Toy Store Pricing and Margin Calculator</h1>
 <p class="lede">Toy retail margins are squeezed from several sides at once: wholesale cost, shipping per unit, packaging, marketplace fees and payment fees. Adding a simple markup to the wholesale price often leaves almost nothing once fees are taken from the final price. This calculator works backwards from the margin you want to keep, so the retail price already contains every cost and fee.</p>
 
-<section class="calc" aria-label="Calculator">
+<div data-pms-ui-root data-tool="toyStore" aria-label="Interactive calculator studio"></div>
+<section class="calc pms-fallback" aria-label="Calculator fallback">
 <form class="panel" data-calc="toyStore">
 <h2>Enter your numbers</h2>
 <div class="field"><label for="currency">Currency</label>
@@ -121,5 +123,6 @@ Batch profit = profit per toy x quantity</div>
 </ul><p class="small">Calculations run in your browser. Amounts are shown in the currency you select; no currency conversion is performed.</p></div>
 </div></footer>
 <script src="../assets/calc.js" defer></script>
+<script src="/assets/pms-ui/pms-ui.js" defer></script>
 </body>
 </html>
