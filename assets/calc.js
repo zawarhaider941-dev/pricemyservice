@@ -286,7 +286,67 @@
         ],
         note: "Only billable hours count. Admin, marketing, revisions and holidays are paid for by the rate, not by extra hours."
       };
+    },
+
+    pressureWashing: function (i) {
+      var area = positive(i.areaSqFt, "Area to wash");
+      var rate = num(i.ratePerSqFt, "Rate per square foot");
+      var surface = num(i.surfaceFactor, "Surface difficulty factor");
+      if (surface <= 0) throw new Error("Surface difficulty factor must be greater than zero.");
+      var chemical = num(i.chemicalCost, "Chemical cost");
+      var labor = num(i.laborHours, "Labor hours") * num(i.hourlyRate, "Hourly rate");
+      var equipment = num(i.equipmentCost, "Equipment cost");
+      var travel = num(i.travelFee, "Travel fee");
+      var margin = pct(i.margin, "Profit margin");
+      var minimum = num(i.minimumCharge, "Minimum charge");
+      var areaCharge = area * rate * surface;
+      var cost = chemical + labor + equipment + travel;
+      var price = Math.max(priceForMargin(areaCharge + cost, margin), minimum);
+      var hours = Number(i.laborHours);
+      return {
+        headlineLabel: "Pressure washing quote",
+        headline: price,
+        rows: [
+          money("Area charge (with surface factor)", areaCharge),
+          money("Chemicals", chemical),
+          money("Labor", labor),
+          money("Equipment and fuel", equipment),
+          money("Travel fee", travel),
+          money("Price per square foot", price / area),
+          money("Revenue per labor hour", hours > 0 ? price / hours : 0)
+        ],
+        note: "The minimum charge protects small jobs. Quote the surface you inspected, because concrete, siding, decks and roofs clean at very different speeds."
+      };
+    },
+
+    houseCleaning: function (i) {
+      var base = positive(i.baseHours, "Base cleaning hours") * num(i.hourlyRate, "Hourly rate");
+      var extraRooms = num(i.extraRooms, "Extra bedrooms and bathrooms") * num(i.extraRoomFee, "Fee per extra room");
+      var deep = num(i.deepCleanFee, "Deep or move-out fee");
+      var pets = num(i.petFee, "Pet fee");
+      var supplies = num(i.supplies, "Supplies");
+      var travel = num(i.travelFee, "Travel fee");
+      var discountRate = pct(i.frequencyDiscount, "Frequency discount");
+      var visits = positive(i.visitsPerMonth, "Visits per month");
+      var subtotal = base + extraRooms + deep + pets + supplies + travel;
+      var perVisit = subtotal * (1 - discountRate);
+      return {
+        headlineLabel: "Price per house cleaning visit",
+        headline: perVisit,
+        rows: [
+          money("Base cleaning time", base),
+          money("Extra bedrooms and bathrooms", extraRooms),
+          money("Deep or move-out work", deep),
+          money("Pet fee", pets),
+          money("Supplies", supplies),
+          money("Travel fee", travel),
+          money("Frequency discount", -(subtotal * discountRate)),
+          money("Monthly total at this frequency", perVisit * visits)
+        ],
+        note: "This page prices one home per visit. For running a cleaning business, use the cleaning pricing calculator instead."
+      };
     }
+
   };
 
   var symbols = { USD: "$", PKR: "Rs ", EUR: "€", GBP: "£" };
