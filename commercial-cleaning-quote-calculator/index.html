@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Commercial Cleaning Quote Calculator", "url": "https://pricemyservice.app/commercial-cleaning-quote-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free commercial cleaning quote calculator. Price office and commercial cleaning contracts per visit and per month from area, restrooms, supplies and visits.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is commercial cleaning different from home cleaning pricing?", "acceptedAnswer": {"@type": "Answer", "text": "Commercial work is usually a repeating contract with a written scope, set visit frequency and areas like restrooms and kitchens. Pricing per visit, per month and per year keeps the full commitment visible to both sides."}}, {"@type": "Question", "name": "Should supplies be included in the price?", "acceptedAnswer": {"@type": "Answer", "text": "Either include them as a clear line, as this calculator does, or state that the client supplies them. What matters is that nobody assumes the other side is paying."}}, {"@type": "Question", "name": "How do I set my rate per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "Work backwards from crew wages, time per visit and overhead, then test the rate against real buildings. Adjust it for floor type, occupancy and the standard of clean required."}}, {"@type": "Question", "name": "What should a commercial quote document include?", "acceptedAnswer": {"@type": "Answer", "text": "The areas covered, tasks per visit, visit frequency, supplies responsibility, price per visit and per month, contract length and a price review date. Clear scope prevents most disputes."}}, {"@type": "Question", "name": "When should contract prices be reviewed?", "acceptedAnswer": {"@type": "Answer", "text": "At renewal and whenever wages or supply costs change materially. A short review conversation each year is easier than recovering a contract that has drifted into loss."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Commercial Cleaning Quote Calculator", "item": "https://pricemyservice.app/commercial-cleaning-quote-calculator/"}]}]}</script>
+<link rel="stylesheet" href="/assets/pms-ui/pms-ui.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,8 @@
 <h1>Commercial Cleaning Quote Calculator</h1>
 <p class="lede">Commercial cleaning is sold as a contract, not a single visit, so the quote has to survive repetition. A price that looks fine once can lose money eight times a month if restrooms, supplies and scope were underestimated. This calculator builds a per visit price from floor area, restroom count and supplies, applies any contract discount, then shows the monthly and annual contract value clearly.</p>
 
-<section class="calc" aria-label="Calculator">
+<div data-pms-ui-root data-tool="commercialCleaning" aria-label="Interactive calculator studio"></div>
+<section class="calc pms-fallback" aria-label="Calculator fallback">
 <form class="panel" data-calc="commercialCleaning">
 <h2>Enter your numbers</h2>
 <div class="field"><label for="currency">Currency</label>
@@ -122,5 +124,6 @@ Annual value = monthly price x 12</div>
 </ul><p class="small">Calculations run in your browser. Amounts are shown in the currency you select; no currency conversion is performed.</p></div>
 </div></footer>
 <script src="../assets/calc.js" defer></script>
+<script src="/assets/pms-ui/pms-ui.js" defer></script>
 </body>
 </html>
