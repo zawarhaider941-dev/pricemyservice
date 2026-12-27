@@ -1,11 +1,10 @@
 /* PriceMyService UI layer adapted from uploaded neumorphic React UI.
    Additive presentation only: page copy, metadata, URLs and calculator engine remain unchanged. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--ui-bg:#e2e4e8;--ui-surface:#e8eaee;--ui-ink:#0f172a;--ui-blue:#102a71;--ui-blue2:#163894;--ui-pine:#0f766e;--ui-gold:#e5a519;--ui-muted:#5b6370;--ui-raised:7px 7px 16px rgba(154,160,172,.48),-7px -7px 16px rgba(255,255,255,.92);--ui-inset:inset 4px 4px 9px rgba(154,160,172,.42),inset -4px -4px 9px rgba(255,255,255,.88)}
-html{scroll-behavior:smooth}body{color:var(--ui-ink);background:var(--ui-bg);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.62}
+html{scroll-behavior:smooth}body{color:var(--ui-ink);background:var(--ui-bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.62}
 a{color:var(--ui-pine)}a:hover{color:var(--ui-blue);text-decoration:none}:focus-visible{outline:3px solid var(--ui-blue);outline-offset:3px}
 .wrap{max-width:1240px}header.site{background:rgba(232,234,238,.94);border-bottom:1px solid rgba(255,255,255,.72);box-shadow:0 4px 18px rgba(64,73,88,.07);backdrop-filter:blur(14px)}
-.header-in{min-height:72px}.logo{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.28rem;font-weight:700;letter-spacing:-.045em;color:var(--ui-blue)}.logo span{color:var(--ui-pine)}
+.header-in{min-height:72px}.logo{font-family:system-ui,sans-serif;font-size:1.28rem;font-weight:700;letter-spacing:-.045em;color:var(--ui-blue)}.logo span{color:var(--ui-pine)}
 nav.main a{font-size:.92rem;font-weight:650;color:#3a4250;padding:.48rem .7rem;border-radius:999px}nav.main a:hover{background:var(--ui-surface);box-shadow:var(--ui-raised);color:var(--ui-blue)}
 .hero{margin-top:1.25rem;padding:clamp(1.7rem,4vw,3.4rem);border:1px solid rgba(255,255,255,.78);border-radius:30px;color:#fff;background:linear-gradient(135deg,#102a71,#163894 55%,#0f766e);box-shadow:10px 12px 28px rgba(16,42,113,.22),-4px -4px 12px rgba(255,255,255,.5)}
 .hero h1{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(2rem,4vw,3.45rem);line-height:1.08;max-width:850px;letter-spacing:-.045em;color:#fff}.hero .lede{color:#e5e9f3;max-width:760px}.hero .eyebrow{color:#f7d88a}
