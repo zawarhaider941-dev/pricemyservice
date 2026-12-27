@@ -1,5 +1,5 @@
-import { cp, mkdir, readdir, rm } from 'node:fs/promises';
-import { resolve, join } from 'node:path';
+import { cp, copyFile, mkdir, readdir, rm } from 'node:fs/promises';
+import { resolve, relative, sep, join } from 'node:path';
 import { build } from 'vite';
 
 const root = process.cwd();
@@ -14,10 +14,12 @@ const excluded = new Set([
 
 for (const entry of await readdir(root, { withFileTypes: true })) {
   if (excluded.has(entry.name)) continue;
-  const source = join(root, entry.name);
-  const destination = join(dist, entry.name);
-  await cp(source, destination, { recursive: true });
+  await cp(join(root, entry.name), join(dist, entry.name), { recursive: true });
 }
 
 await build({ configFile: resolve(root, 'ui-app/vite.config.js') });
-console.log('Existing static SEO pages copied; original uploaded React UI bundle built.');
+await copyFile(
+  resolve(dist, 'assets/pms-ui/style.css'),
+  resolve(dist, 'assets/pms-ui/pms-ui.css')
+);
+console.log('Existing static SEO pages copied; uploaded React UI bundle and stylesheet built.');
