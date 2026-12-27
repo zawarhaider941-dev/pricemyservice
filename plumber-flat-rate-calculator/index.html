@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Plumber Flat-Rate Calculator", "url": "https://pricemyservice.app/plumber-flat-rate-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free plumber flat-rate calculator. Build a fixed job price from labor hours, parts cost and markup, callout fee, overhead and profit margin.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why charge a flat rate instead of hourly?", "acceptedAnswer": {"@type": "Answer", "text": "A flat rate gives the customer certainty and rewards you for working efficiently. The trade off is that you carry the risk if the job runs long, which is why the price must be built from realistic time and a margin."}}, {"@type": "Question", "name": "How much markup should I put on parts?", "acceptedAnswer": {"@type": "Answer", "text": "Enough to cover sourcing, stock, returns and warranty visits for the parts you supply. Test different markups in the calculator and check the gross profit line, rather than copying a figure from another firm."}}, {"@type": "Question", "name": "What if the job takes longer than quoted?", "acceptedAnswer": {"@type": "Answer", "text": "That is the risk you priced into the flat rate. If you discover a separate problem, stop, explain it and quote that extra work before doing it. Never silently expand a flat rate job."}}, {"@type": "Question", "name": "Should the callout fee be deducted from the job price?", "acceptedAnswer": {"@type": "Answer", "text": "That is a business choice. If you deduct it, make sure the remaining price still covers travel, or the fee becomes a discount dressed up as a policy."}}, {"@type": "Question", "name": "How do I build a flat-rate price book?", "acceptedAnswer": {"@type": "Answer", "text": "List your common jobs, time them honestly across several real visits, cost the usual parts, then run each through this formula. Review the book whenever wages or parts prices change."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Plumber Flat-Rate Calculator", "item": "https://pricemyservice.app/plumber-flat-rate-calculator/"}]}]}</script>
+<link rel="stylesheet" href="/assets/pms-ui/pms-ui.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,8 @@
 <h1>Plumber Flat-Rate Calculator</h1>
 <p class="lede">Customers like flat-rate plumbing prices because they know the full cost before work starts. The risk moves to you, so the flat rate has to be built properly. This calculator combines labor time, parts with a markup, a callout fee, overhead and a profit margin into one fixed price you can quote with confidence, instead of a number invented at the door.</p>
 
-<section class="calc" aria-label="Calculator">
+<div data-pms-ui-root data-tool="plumber" aria-label="Interactive calculator studio"></div>
+<section class="calc pms-fallback" aria-label="Calculator fallback">
 <form class="panel" data-calc="plumber">
 <h2>Enter your numbers</h2>
 <div class="field"><label for="currency">Currency</label>
@@ -121,5 +123,6 @@ Flat rate = (subtotal + overhead) / (1 - profit margin %)</div>
 </ul><p class="small">Calculations run in your browser. Amounts are shown in the currency you select; no currency conversion is performed.</p></div>
 </div></footer>
 <script src="../assets/calc.js" defer></script>
+<script src="/assets/pms-ui/pms-ui.js" defer></script>
 </body>
 </html>
