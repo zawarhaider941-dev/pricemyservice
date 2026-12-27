@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cleaning Pricing Calculator", "url": "https://pricemyservice.app/cleaning-pricing-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free house cleaning pricing calculator. Build a clear quote from home size, rate per square foot, extra rooms, extras, travel and discount.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I charge per hour or per visit?", "acceptedAnswer": {"@type": "Answer", "text": "Per visit pricing rewards speed and gives the customer certainty, but it needs an accurate quote first. Hourly pricing is simpler for first or deep cleans. Many cleaners quote per visit for regular homes and hourly for one off work."}}, {"@type": "Question", "name": "How do I choose my rate per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "Work backwards from the hourly income you need and how many square feet you can clean well in an hour. Then test the rate on real homes and adjust it when your timings show it is too high or too low."}}, {"@type": "Question", "name": "What counts as an extra?", "acceptedAnswer": {"@type": "Answer", "text": "Anything outside your written standard checklist, such as inside appliances, interior windows, wall washing or heavy decluttering. Naming extras clearly protects both you and the customer from surprises."}}, {"@type": "Question", "name": "Should the first clean cost more?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes, because the first visit carries the deep work that makes later visits faster. Explain that clearly and customers usually understand, especially when regular visits are priced lower."}}, {"@type": "Question", "name": "How do I handle a home that is worse than described?", "acceptedAnswer": {"@type": "Answer", "text": "Agree in advance that the quote assumes the condition described, and that heavy extra work is re quoted before you start. A short walkthrough at the door saves an awkward conversation halfway through."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Cleaning Pricing Calculator", "item": "https://pricemyservice.app/cleaning-pricing-calculator/"}]}]}</script>
+<link rel="stylesheet" href="/assets/pms-ui/pms-ui.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,8 @@
 <h1>Cleaning Pricing Calculator</h1>
 <p class="lede">Home cleaning quotes go wrong in two directions. Price too high and the customer walks away. Price too low and every visit becomes a long, underpaid day that you dread. A simple rate based on home size gives you a consistent starting point, and the extra lines in this calculator let you charge properly for the rooms, extras and travel that make one home different from the next.</p>
 
-<section class="calc" aria-label="Calculator">
+<div data-pms-ui-root data-tool="cleaning" aria-label="Interactive calculator studio"></div>
+<section class="calc pms-fallback" aria-label="Calculator fallback">
 <form class="panel" data-calc="cleaning">
 <h2>Enter your numbers</h2>
 <div class="field"><label for="currency">Currency</label>
@@ -121,5 +123,6 @@ Quote = subtotal - (subtotal x discount %)</div>
 </ul><p class="small">Calculations run in your browser. Amounts are shown in the currency you select; no currency conversion is performed.</p></div>
 </div></footer>
 <script src="../assets/calc.js" defer></script>
+<script src="/assets/pms-ui/pms-ui.js" defer></script>
 </body>
 </html>
