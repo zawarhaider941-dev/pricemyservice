@@ -364,7 +364,232 @@
     return v.toLocaleString("en-US") + (row.suffix || "");
   }
 
+  function showToast(msg) {
+    var el = document.querySelector(".pms-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "pms-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("is-visible");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("is-visible"); }, 1800);
+  }
+
+  function enhanceChrome() {
+    // Clean brand mark SVG beside logo text
+    var logo = document.querySelector("header.site .logo");
+    if (logo && !logo.querySelector(".pms-logo-badge")) {
+      var badge = document.createElement("span");
+      badge.className = "pms-logo-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none">' +
+        '<rect x="3" y="3" width="18" height="18" rx="5" stroke="#102a71" stroke-width="2"/>' +
+        '<path d="M7.5 8h9" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="8.5" cy="12.5" r="1.2" fill="#102a71"/>' +
+        '<circle cx="12" cy="12.5" r="1.2" fill="#102a71"/>' +
+        '<circle cx="15.5" cy="12.5" r="1.2" fill="#0f766e"/>' +
+        '<circle cx="8.5" cy="16" r="1.2" fill="#102a71"/>' +
+        '<circle cx="12" cy="16" r="1.2" fill="#102a71"/>' +
+        '<rect x="14.3" y="14.8" width="2.4" height="2.4" rx="0.6" fill="#e5a519"/>' +
+        '</svg>';
+      logo.insertBefore(badge, logo.firstChild);
+    }
+
+    // Active link detection + mouse-interactive sliding pill nav
+    var nav = document.querySelector("nav.main");
+    if (nav && !nav.querySelector(".nav-pill-slider")) {
+      var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+      var path = (window.location.pathname || "/").replace(/\/+$/, "/");
+      var activeLink = links[0] || null;
+      links.forEach(function (a) {
+        var href = a.getAttribute("href") || "";
+        var resolved;
+        try {
+          resolved = new URL(a.href, window.location.origin).pathname.replace(/\/+$/, "/");
+        } catch (e) {
+          resolved = href;
+        }
+        if (href.indexOf("#tools") !== -1) return;
+        if (resolved === path) activeLink = a;
+      });
+      if (activeLink) activeLink.classList.add("is-active");
+
+      var slider = document.createElement("span");
+      slider.className = "nav-pill-slider";
+      slider.setAttribute("aria-hidden", "true");
+      nav.insertBefore(slider, nav.firstChild);
+      nav.classList.add("has-slider");
+
+      function moveTo(target) {
+        if (!target || !target.offsetWidth) {
+          slider.style.opacity = "0";
+          return;
+        }
+        var navRect = nav.getBoundingClientRect();
+        var tRect = target.getBoundingClientRect();
+        slider.style.width = tRect.width + "px";
+        slider.style.transform = "translateX(" + (tRect.left - navRect.left) + "px)";
+        slider.style.opacity = "1";
+        links.forEach(function (l) {
+          l.classList.toggle("is-pill-active", l === target);
+        });
+      }
+
+      links.forEach(function (a) {
+        a.addEventListener("mouseenter", function () { moveTo(a); });
+        a.addEventListener("focus", function () { moveTo(a); });
+      });
+      nav.addEventListener("mouseleave", function () { moveTo(activeLink); });
+      window.addEventListener("resize", function () { moveTo(activeLink); });
+      requestAnimationFrame(function () { moveTo(activeLink); });
+
+      // Phone thumb-zone bottom nav mirroring exact site links
+      if (!document.querySelector(".mobile-bottom-nav")) {
+        var iconMap = {
+          "Home": '<path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+          "Tools": '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+          "About": '<circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.5h.01"/>',
+          "Contact": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+        };
+        var bnav = document.createElement("nav");
+        bnav.className = "mobile-bottom-nav";
+        bnav.setAttribute("aria-label", "Mobile navigation");
+        links.slice(0, 4).forEach(function (a) {
+          var label = (a.textContent || "").trim();
+          var ba = document.createElement("a");
+          ba.href = a.getAttribute("href") || "";
+          if (a === activeLink) ba.className = "is-active";
+          var svg = iconMap[label] || iconMap["Tools"];
+          ba.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            svg + '</svg><span>' + label + '</span>';
+          bnav.appendChild(ba);
+        });
+        document.body.appendChild(bnav);
+      }
+    }
+
+    // Keyboard "/" shortcut to focus directory search on homepage
+    var dirSearch = document.getElementById("tool-directory-search");
+    if (dirSearch) {
+      var wrap = dirSearch.parentNode;
+      if (wrap && !wrap.querySelector(".search-kbd-hint")) {
+        var kbd = document.createElement("span");
+        kbd.className = "search-kbd-hint";
+        kbd.setAttribute("aria-hidden", "true");
+        kbd.textContent = "/";
+        wrap.appendChild(kbd);
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) {
+          e.preventDefault();
+          dirSearch.focus();
+        } else if (e.key === "Escape" && document.activeElement === dirSearch && dirSearch.value) {
+          dirSearch.value = "";
+          dirSearch.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+    }
+  }
+
+  function pickSecondaryRow(rows) {
+    if (!rows || !rows.length) return null;
+    var priorities = [
+      /price per serving/i,
+      /price per chair hour/i,
+      /effective rate/i,
+      /gross profit/i,
+      /batch profit/i,
+      /monthly total/i,
+      /total profit/i,
+      /profit included/i,
+      /food cost/i,
+      /monthly payment/i
+    ];
+    for (var p = 0; p < priorities.length; p++) {
+      for (var r = 0; r < rows.length; r++) {
+        if (priorities[p].test(rows[r].label)) return rows[r];
+      }
+    }
+    return rows[rows.length - 1];
+  }
+
+  function computeGauge(type, result) {
+    var rows = result.rows || [];
+    function valOf(regex) {
+      for (var i = 0; i < rows.length; i++) {
+        if (regex.test(rows[i].label) && isFinite(rows[i].value)) return Math.max(0, rows[i].value);
+      }
+      return 0;
+    }
+    var total = Math.max(0.01, Math.abs(result.headline || 0));
+    var a, b, c, lA, lB, lC;
+
+    if (type === "cake" || type === "bakery") {
+      a = valOf(/ingredients/i) + valOf(/packaging/i) + valOf(/labor/i);
+      b = valOf(/overhead/i);
+      c = valOf(/profit/i);
+      lA = "Direct"; lB = "Overhead"; lC = "Profit";
+    } else if (type === "salon") {
+      a = valOf(/labor/i) + valOf(/products/i);
+      b = valOf(/overhead/i);
+      c = valOf(/profit/i);
+      lA = "Direct"; lB = "Chair"; lC = "Profit";
+    } else if (type === "cleaning" || type === "house-cleaning") {
+      a = valOf(/area charge|base cleaning/i) + valOf(/rooms/i) + valOf(/deep/i);
+      b = valOf(/extras|supplies|travel|pet/i);
+      c = Math.max(0, valOf(/subtotal/i) ? valOf(/subtotal/i) - a - b : valOf(/discount/i));
+      lA = "Core"; lB = "Add-ons"; lC = "Adjust";
+    } else if (type === "plumber") {
+      a = valOf(/labor/i) + valOf(/parts billed/i);
+      b = valOf(/callout/i) + valOf(/overhead/i);
+      c = valOf(/gross profit|markup/i);
+      lA = "Work & parts"; lB = "Overhead"; lC = "Profit";
+    } else if (type === "restaurant") {
+      a = valOf(/ingredient/i) + valOf(/labor/i);
+      b = valOf(/overhead/i);
+      c = Math.max(0, total - a - b);
+      lA = "Direct"; lB = "Overhead"; lC = "Margin";
+    } else if (type === "dental") {
+      a = valOf(/quoted|treatment|lab/i);
+      b = valOf(/visit|deductible/i);
+      c = valOf(/insurance|coverage/i);
+      lA = "Care"; lB = "Fees"; lC = "Covered";
+    } else if (type === "toy" || type === "retail") {
+      a = valOf(/wholesale/i) + valOf(/shipping/i) + valOf(/packaging/i);
+      b = valOf(/platform|payment/i);
+      c = valOf(/profit/i);
+      lA = "Cost"; lB = "Fees"; lC = "Profit";
+    } else {
+      a = rows[0] ? Math.max(0, rows[0].value) : 0;
+      b = rows[1] ? Math.max(0, rows[1].value) : 0;
+      c = rows[2] ? Math.max(0, rows[2].value) : 0;
+      lA = "Base"; lB = "Overhead"; lC = "Margin";
+    }
+
+    var sum = a + b + c;
+    if (sum <= 0) {
+      return [
+        { label: lA, pct: 34, cls: "pine" },
+        { label: lB, pct: 33, cls: "navy" },
+        { label: lC, pct: 33, cls: "gold" }
+      ];
+    }
+    return [
+      { label: lA, pct: Math.min(100, Math.round((a / sum) * 100)), cls: "pine" },
+      { label: lB, pct: Math.min(100, Math.round((b / sum) * 100)), cls: "navy" },
+      { label: lC, pct: Math.min(100, Math.round((c / sum) * 100)), cls: "gold" }
+    ];
+  }
+
   function init() {
+    enhanceChrome();
+
     var form = document.querySelector("form[data-calc]");
     if (!form) return;
     var type = form.getAttribute("data-calc");
@@ -374,7 +599,62 @@
     var noteEl = document.getElementById("result-note");
     var errorEl = document.getElementById("result-error");
     var currencyEl = document.getElementById("currency");
+    var resultPanel = headlineEl ? headlineEl.closest(".result") : null;
     var lastSummary = "";
+
+    // Upgrade Reset button text visually to clean "Reset" (no harsh icon/label clutter)
+    var resetBtn = document.getElementById("reset-btn");
+    if (resetBtn) {
+      resetBtn.textContent = "Reset";
+      resetBtn.setAttribute("aria-label", "Reset calculator to example values");
+    }
+
+    // Wrap headline block in recessed 3D LCD screen + unified light highlight pill
+    var secondaryEl = null;
+    var gaugeEl = null;
+    if (resultPanel && labelEl && headlineEl && !resultPanel.querySelector(".lcd-screen")) {
+      var resHeading = resultPanel.querySelector("h2");
+      if (resHeading && !resHeading.querySelector(".result-subnote")) {
+        var sub = document.createElement("span");
+        sub.className = "result-subnote";
+        sub.textContent = "Example result";
+        resHeading.appendChild(sub);
+      }
+
+      var lcd = document.createElement("div");
+      lcd.className = "lcd-screen is-loading";
+      labelEl.parentNode.insertBefore(lcd, labelEl);
+      lcd.appendChild(labelEl);
+      lcd.appendChild(headlineEl);
+
+      secondaryEl = document.createElement("p");
+      secondaryEl.className = "result-secondary";
+      secondaryEl.id = "result-secondary";
+      lcd.appendChild(secondaryEl);
+
+      // 3-bar Cost Structure Gauge
+      gaugeEl = document.createElement("div");
+      gaugeEl.className = "cost-gauge";
+      gaugeEl.setAttribute("aria-label", "Cost structure breakdown");
+      lcd.parentNode.insertBefore(gaugeEl, rowsEl);
+
+      // Remove skeleton shimmer smoothly after brief initial settle
+      setTimeout(function () {
+        lcd.classList.remove("is-loading");
+      }, 420);
+    }
+
+    // Add Print Quote button alongside Copy result
+    var copyBtn = document.getElementById("copy-btn");
+    if (copyBtn && copyBtn.parentNode && !document.getElementById("print-btn")) {
+      var printBtn = document.createElement("button");
+      printBtn.type = "button";
+      printBtn.id = "print-btn";
+      printBtn.className = "btn ghost";
+      printBtn.textContent = "Print quote";
+      printBtn.addEventListener("click", function () { window.print(); });
+      copyBtn.parentNode.appendChild(printBtn);
+    }
 
     function run() {
       var inputs = {};
@@ -386,6 +666,32 @@
         errorEl.hidden = true;
         labelEl.textContent = result.headlineLabel;
         headlineEl.textContent = formatMoney(result.headline, currency);
+
+        if (secondaryEl) {
+          var sec = pickSecondaryRow(result.rows);
+          if (sec) {
+            secondaryEl.classList.remove("is-error");
+            secondaryEl.textContent = formatRow(sec, currency) + " · " + sec.label;
+            secondaryEl.hidden = false;
+          } else {
+            secondaryEl.hidden = true;
+          }
+        }
+
+        if (gaugeEl) {
+          var bars = computeGauge(type, result);
+          gaugeEl.hidden = false;
+          gaugeEl.innerHTML = bars.map(function (b) {
+            return (
+              '<div class="gauge-col">' +
+                '<span class="gauge-pct">' + b.pct + '%</span>' +
+                '<div class="gauge-track"><div class="gauge-fill ' + b.cls + '" style="height:' + Math.max(5, b.pct) + '%"></div></div>' +
+                '<span class="gauge-label">' + b.label + '</span>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
         rowsEl.innerHTML = "";
         var lines = [result.headlineLabel + ": " + formatMoney(result.headline, currency)];
         result.rows.forEach(function (row) {
@@ -401,6 +707,12 @@
         errorEl.hidden = false;
         errorEl.textContent = err.message;
         headlineEl.textContent = "—";
+        if (secondaryEl) {
+          secondaryEl.hidden = false;
+          secondaryEl.classList.add("is-error");
+          secondaryEl.textContent = "Check input values";
+        }
+        if (gaugeEl) gaugeEl.hidden = true;
         rowsEl.innerHTML = "";
         noteEl.textContent = "";
         lastSummary = "";
@@ -408,19 +720,27 @@
     }
 
     form.addEventListener("input", run);
+    form.addEventListener("change", run);
     form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
-    var resetBtn = document.getElementById("reset-btn");
-    if (resetBtn) resetBtn.addEventListener("click", function () { form.reset(); run(); });
-    var copyBtn = document.getElementById("copy-btn");
-    if (copyBtn) copyBtn.addEventListener("click", function () {
-      if (!lastSummary) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastSummary).then(function () {
-          copyBtn.textContent = "Copied";
-          setTimeout(function () { copyBtn.textContent = "Copy result"; }, 1600);
-        });
-      }
-    });
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        run();
+        showToast("Reset to example values");
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        if (!lastSummary) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummary).then(function () {
+            copyBtn.textContent = "Copied";
+            showToast("Quote copied to clipboard");
+            setTimeout(function () { copyBtn.textContent = "Copy result"; }, 1600);
+          });
+        }
+      });
+    }
     run();
   }
 
