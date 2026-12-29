@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a71">
+<title>Lawn Care Pricing Calculator - Price Per Visit</title>
+<meta name="description" content="Free lawn care pricing calculator. Build a price per visit from lawn size, mowing pace, trimming, drive time, labor, equipment, fuel, overhead and margin.">
+<link rel="canonical" href="https://pricemyservice.app/lawn-care-pricing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lawn Care Pricing Calculator - Price Per Visit">
+<meta property="og:description" content="Free lawn care pricing calculator. Build a price per visit from lawn size, mowing pace, trimming, drive time, labor, equipment, fuel, overhead and margin.">
+<meta property="og:url" content="https://pricemyservice.app/lawn-care-pricing-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/ui-layer.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Lawn Care Pricing Calculator", "url": "https://pricemyservice.app/lawn-care-pricing-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free lawn care pricing calculator. Build a price per visit from lawn size, mowing pace, trimming, drive time, labor, equipment, fuel, overhead and margin.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure my mowing pace?", "acceptedAnswer": {"@type": "Answer", "text": "Time a normal visit on a lawn whose area you know, then divide the square feet by the mowing hours only. Keep trimming and drive time separate, because this calculator adds those minutes on top."}}, {"@type": "Question", "name": "Why is there a minimum charge?", "acceptedAnswer": {"@type": "Answer", "text": "A very small lawn still takes drive time, unloading, trimming and loading. The minimum charge stops the price falling below what showing up costs you."}}, {"@type": "Question", "name": "Should drive time be in the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Minutes spent driving between jobs are working minutes that no other customer pays for. Route density changes this number, so use the drive time this property really adds to your route."}}, {"@type": "Question", "name": "What belongs in equipment cost per hour?", "acceptedAnswer": {"@type": "Answer", "text": "Mower and trimmer wear, blades, belts, repairs and eventual replacement, spread over the hours the equipment runs. Work it out from your own purchase and repair records."}}, {"@type": "Question", "name": "How should I quote a first cut on an overgrown lawn?", "acceptedAnswer": {"@type": "Answer", "text": "Price it separately. An overgrown first cut takes longer than a maintained lawn, so lower the pace, raise the trimming minutes, or agree a one time cleanup price before starting regular visits."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Lawn Care Pricing Calculator", "item": "https://pricemyservice.app/lawn-care-pricing-calculator/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/favicon.svg"><meta property="og:image" content="https://pricemyservice.app/og-image.svg"><meta name="twitter:image" content="https://pricemyservice.app/og-image.svg"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="../">Price<span>MyService</span></a>
+<nav class="main" aria-label="Main">
+<a href="../">Home</a><a href="../#tools">Tools</a><a href="../about/">About</a><a href="../contact/">Contact</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; Lawn Care Pricing Calculator</nav>
+<h1>Lawn Care Pricing Calculator</h1>
+<p class="lede">How much should one lawn care visit cost? The honest answer starts with time, not with a price copied from another company. This calculator turns lawn size and your real mowing pace into mowing hours, adds trimming and drive time, then builds the price per visit from labor, equipment, fuel, overhead and margin, with a minimum charge for small lawns and a monthly total for regular service.</p>
+
+<section class="calc" aria-label="Calculator">
+<form class="panel" data-calc="lawnCare">
+<h2>Enter your numbers</h2>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency" name="currency">
+<option value="USD" selected>USD ($)</option><option value="PKR">PKR (Rs)</option>
+<option value="EUR">EUR (&euro;)</option><option value="GBP">GBP (&pound;)</option>
+</select><p class="help">Enter every amount in the currency you select. The calculator changes the symbol only and does not convert amounts.</p></div>
+<div class="field"><label for="f-lawnSqFt">Lawn size (square feet)</label>
+<input type="number" id="f-lawnSqFt" name="lawnSqFt" value="8000" step="100" min="0" inputmode="decimal">
+<p class="help">The grass area you actually mow, not the whole lot.</p></div>
+<div class="field"><label for="f-mowingRateSqFtPerHour">Mowing pace (square feet per hour)</label>
+<input type="number" id="f-mowingRateSqFtPerHour" name="mowingRateSqFtPerHour" value="8000" step="100" min="0" inputmode="decimal">
+<p class="help">How much lawn you mow in one hour of mowing only, timed on real jobs.</p></div>
+<div class="field"><label for="f-trimMinutes">Trimming and edging (minutes)</label>
+<input type="number" id="f-trimMinutes" name="trimMinutes" value="20" step="1" min="0" inputmode="decimal">
+<p class="help">String trimming, edging and blowing off hard surfaces.</p></div>
+<div class="field"><label for="f-driveMinutes">Drive time (minutes)</label>
+<input type="number" id="f-driveMinutes" name="driveMinutes" value="20" step="1" min="0" inputmode="decimal">
+<p class="help">Driving, unloading and loading time this property adds to your route.</p></div>
+<div class="field"><label for="f-laborRatePerHour">Labor rate per hour</label>
+<input type="number" id="f-laborRatePerHour" name="laborRatePerHour" value="30" step="0.01" min="0" inputmode="decimal">
+<p class="help">What each working hour must earn, including your own time.</p></div>
+<div class="field"><label for="f-equipmentPerHour">Equipment cost per hour</label>
+<input type="number" id="f-equipmentPerHour" name="equipmentPerHour" value="12" step="0.01" min="0" inputmode="decimal">
+<p class="help">Mower and trimmer wear, blades, repairs and replacement spread over running hours.</p></div>
+<div class="field"><label for="f-fuelAndSupplies">Fuel and supplies per visit</label>
+<input type="number" id="f-fuelAndSupplies" name="fuelAndSupplies" value="6" step="0.01" min="0" inputmode="decimal">
+<p class="help">Fuel, trimmer line and other consumables used on this visit.</p></div>
+<div class="field"><label for="f-overhead">Overhead (%)</label>
+<input type="number" id="f-overhead" name="overhead" value="10" step="0.5" min="0" inputmode="decimal">
+<p class="help">Insurance, phone, software, marketing and other running costs as a share of direct cost.</p></div>
+<div class="field"><label for="f-margin">Profit margin (%)</label>
+<input type="number" id="f-margin" name="margin" value="20" step="0.5" min="0" inputmode="decimal">
+<p class="help">Profit as a share of the final price, not a markup on cost.</p></div>
+<div class="field"><label for="f-minimumCharge">Minimum charge per visit</label>
+<input type="number" id="f-minimumCharge" name="minimumCharge" value="55" step="0.01" min="0" inputmode="decimal">
+<p class="help">The lowest price a visit can fall to, however small the lawn.</p></div>
+<div class="field"><label for="f-visitsPerMonth">Visits per month</label>
+<input type="number" id="f-visitsPerMonth" name="visitsPerMonth" value="4" step="1" min="0" inputmode="decimal">
+<p class="help">How many visits the monthly total should assume.</p></div>
+<p class="small">The starting values are an example so you can see how the calculator works. Replace them with your own real costs before quoting anyone.</p>
+<div class="btnrow"><button class="btn" type="submit">Calculate</button>
+<button class="btn" type="button" id="reset-btn" style="background:#52606d">Reset to example</button></div>
+</form>
+<div class="panel result" aria-live="polite">
+<h2>Your result</h2>
+<p class="headline-label" id="result-label">Result</p>
+<p class="headline" id="result-headline">-</p>
+<p class="error" id="result-error" hidden></p>
+<ul class="rows" id="result-rows"></ul>
+<p class="note" id="result-note"></p>
+<div class="btnrow"><button class="btn ghost" type="button" id="copy-btn">Copy result</button></div>
+</div>
+</section>
+
+<h2>How to use this calculator</h2>
+<p>Start with the lawn itself. Measure or carefully estimate the grass area, leaving out the house, driveway, beds and other ground you never mow, because pricing the whole lot quietly charges for work you do not do while hiding the work you do. Next, be honest about pace. Time yourself on a few ordinary visits and divide the square feet mowed by the mowing hours only, keeping trimming and driving in their own fields. A pace measured on your easiest open lawn will underprice every fenced, sloped or obstacle filled yard that follows. Add the trimming and edging minutes the property really takes, including blowing clippings off paths and driveways, and the drive minutes it adds to your route rather than the drive from home. Then enter what an hour of labor must earn, what your equipment costs per running hour, and the fuel and supplies one visit consumes. Read the breakdown line by line before quoting. If the price looks high, check which line drives it instead of trimming inputs until the number feels friendly. Round the final figure up to a clean price at or above the calculated amount, and write down exactly what a visit includes. Our <a href="../methodology/">methodology page</a> explains how every calculator on this site is built, and the <a href="../disclaimer/">disclaimer</a> explains its limits.</p>
+
+<h2>The formula, step by step</h2>
+<div class="formula">Mowing hours = lawn square feet / mowing pace per hour
+Total hours = mowing hours + (trimming minutes + drive minutes) / 60
+Labor = total hours x labor rate per hour
+Equipment = total hours x equipment cost per hour
+Base = labor + equipment + fuel and supplies
+Overhead amount = base x overhead %
+Cost = base + overhead amount
+Price per visit = the higher of cost / (1 - margin %) and the minimum charge
+Monthly total = price per visit x visits per month
+Price per 1,000 square feet = price per visit / (lawn square feet / 1,000)</div>
+<p>The order matters. Time comes first because lawn care is mostly selling minutes: mowing minutes set by size and pace, trimming minutes set by edges and obstacles, and drive minutes set by where the property sits on your route. Labor and equipment then price those same hours from two sides, the person and the machines, which is why both use total hours rather than mowing hours alone. Fuel and supplies join as direct visit costs. Overhead comes next so every visit carries a share of insurance, phone, software and the other bills that arrive whether the mower starts or not. Margin comes last and uses division, because margin is a share of the selling price: adding twenty percent to cost and keeping twenty percent of the price are different numbers, and only the second one leaves the margin you chose. The minimum charge sits underneath everything as a floor, because a tiny lawn still costs a trip. Change one input at a time and watch the breakdown; you will quickly learn whether size, trimming or driving drives your price most on a given property.</p>
+
+<h2>Worked example</h2>
+<p>Example only: an 8,000 square foot lawn mowed at a pace of 8,000 square feet per hour takes 1 mowing hour. Trimming takes 20 minutes and driving takes 20 minutes, so total time is 1 hour and 40 minutes. Labor at 30 per hour comes to 50, equipment at 12 per hour comes to 20, and fuel and supplies add 6, giving a base of 76. Overhead at 10 percent adds 7.60, so the visit costs 83.60. A 20 percent margin means dividing by 0.80, which gives a price of 104.50 per visit, above the 55 minimum charge in this example. At 4 visits a month the monthly total is 418.00, and the price works out to 13.06 per 1,000 square feet.</p>
+<p>Use the example as a map, not as a price to copy. Your pace, labor rate, equipment costs and drive times are different, and the same formula with your numbers may produce a higher or lower figure. Both outcomes are useful. A higher figure tells you what sustainable work really costs on that property. A lower figure built from a genuinely faster pace, a denser route or lower equipment costs is a real advantage rather than an accident. If a customer asks why the price is what it is, the breakdown gives you a calm answer: this much time, this much equipment, this much driving.</p>
+
+<h2>What affects the price most</h2>
+<h3>Lawn size and shape</h3><p>Area sets the mowing hours, but shape decides how fast those hours pass. Long open runs mow quickly, while narrow side yards, tight gates, slopes and beds scattered through the grass slow the pace and add turns. Two lawns with the same square footage can honestly need different prices, which is why pace belongs in the calculation beside size.</p><h3>Trimming and edging</h3><p>Fence lines, tree rings, garden borders and walkways are trimmed by hand at walking speed. On some properties trimming takes nearly as long as mowing, and leaving it out of the quote gives that time away on every single visit.</p><h3>Drive time and route density</h3><p>A lawn next door to three existing customers costs far less to serve than the same lawn across town. Drive minutes are working minutes, and a property that sits alone on the map must carry its own trip in its price.</p><h3>Growth and visit frequency</h3><p>Grass cut on a regular schedule stays at a height your mower handles at full pace. Skipped weeks mean slower passes, heavier clippings and extra blowing, so a price agreed for regular visits should say what happens when visits are skipped or the lawn is left to grow out.</p>
+
+<h2>Common pricing mistakes to avoid</h2>
+<h3>1. Pricing by size alone</h3><p>Square footage says nothing about gates, slopes, trimming or driving. Size times a copied rate hides every one of those costs until the route loses money.</p><h3>2. Forgetting drive time</h3><p>Minutes between jobs are still working minutes. If no customer pays for them, your labor rate quietly absorbs them and the day earns less than the quotes promised.</p><h3>3. No minimum charge</h3><p>Small lawns still need a trip, unloading, trimming and loading. Without a floor, the smallest jobs become the least profitable ones on the route.</p><h3>4. Ignoring equipment wear</h3><p>Blades dull, belts stretch and mowers eventually need replacing. An equipment cost per hour turns those future bills into a small line on every visit instead of a surprise.</p><h3>5. Quoting the overgrown first cut at the regular price</h3><p>The first visit on a neglected lawn is cleanup work, not maintenance. Price it separately, then start the regular price once the lawn is under control.</p>
+
+<h2>Before you quote: a short checklist</h2>
+<p>Check that the lawn area excludes ground you never mow. Check that your pace came from timed visits on similar properties, not from your fastest day. Check that trimming, edging and blowing have minutes of their own, and that drive time reflects where the property sits on your route. Check that labor pays you a rate you would accept from an employer, that equipment wear and fuel have a line, and that overhead is not zero just because it is hard to see. Decide your minimum charge before any negotiation begins. If a customer asks for less, reduce scope or change visit frequency with open eyes instead of silently cutting your own pay. Agree in writing what a visit includes, what happens after skipped weeks, and how overgrown grass is handled. Keep a record of the quote and the real time afterwards; that record makes the next quote faster and more accurate.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How do I measure my mowing pace?</summary><p>Time a normal visit on a lawn whose area you know, then divide the square feet by the mowing hours only. Keep trimming and drive time separate, because this calculator adds those minutes on top.</p></details><details><summary>Why is there a minimum charge?</summary><p>A very small lawn still takes drive time, unloading, trimming and loading. The minimum charge stops the price falling below what showing up costs you.</p></details><details><summary>Should drive time be in the price?</summary><p>Yes. Minutes spent driving between jobs are working minutes that no other customer pays for. Route density changes this number, so use the drive time this property really adds to your route.</p></details><details><summary>What belongs in equipment cost per hour?</summary><p>Mower and trimmer wear, blades, belts, repairs and eventual replacement, spread over the hours the equipment runs. Work it out from your own purchase and repair records.</p></details><details><summary>How should I quote a first cut on an overgrown lawn?</summary><p>Price it separately. An overgrown first cut takes longer than a maintained lawn, so lower the pace, raise the trimming minutes, or agree a one time cleanup price before starting regular visits.</p></details>
+
+<h2>Related pricing tools</h2>
+<div class="grid"><article class="card"><span class="tag">Home services</span><h3><a href="../pressure-washing-pricing-calculator/">Pressure Washing Pricing Calculator</a></h3><a class="go" href="../pressure-washing-pricing-calculator/">Open calculator</a></article><article class="card"><span class="tag">Home services</span><h3><a href="../house-cleaning-price-calculator/">House Cleaning Price Calculator</a></h3><a class="go" href="../house-cleaning-price-calculator/">Open calculator</a></article><article class="card"><span class="tag">Home services</span><h3><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></h3><a class="go" href="../cleaning-pricing-calculator/">Open calculator</a></article></div>
+
+<div class="notice"><p><strong>About this tool.</strong> Built by Zawar Haider, a web designer and front-end developer. See the <a href="../about/">about page</a> or visit <a href="https://zawar.me/">zawar.me</a>. This calculator uses only the numbers you enter. It does not claim any market price, average or statistic, and every worked example on this page is labeled as an example.</p></div>
+</main>
+<footer class="site"><div class="wrap footer-grid">
+<div><h3>PriceMyService</h3>
+<p>Free calculators that build prices from your own costs. No sign up, no invented market prices, and every example is labeled as an example.</p>
+<p>Built by Zawar Haider, web designer and front-end developer. Portfolio: <a href="https://zawar.me/">zawar.me</a></p></div>
+<div><h3>All tools</h3><ul><li><a href="../cake-pricing-calculator/">Cake Pricing Calculator</a></li><li><a href="../salon-pricing-calculator/">Salon Pricing Calculator</a></li><li><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></li><li><a href="../house-cleaning-price-calculator/">House Cleaning Price Calculator</a></li><li><a href="../pressure-washing-pricing-calculator/">Pressure Washing Pricing Calculator</a></li><li><a href="../lawn-care-pricing-calculator/">Lawn Care Pricing Calculator</a></li><li><a href="../plumber-flat-rate-calculator/">Plumber Flat-Rate Calculator</a></li><li><a href="../bakery-pricing-calculator/">Bakery Pricing Calculator</a></li><li><a href="../restaurant-menu-pricing-calculator/">Restaurant Menu Pricing Calculator</a></li><li><a href="../dental-treatment-cost-estimator/">Dental Treatment Cost Estimator</a></li><li><a href="../toy-store-pricing-calculator/">Toy Store Pricing and Margin Calculator</a></li><li><a href="../commercial-cleaning-quote-calculator/">Commercial Cleaning Quote Calculator</a></li><li><a href="../freelancer-hourly-rate-calculator/">Freelancer Hourly Rate Calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../">Home</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../methodology/">Methodology</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/calc.js" defer></script>
+</body>
+</html>

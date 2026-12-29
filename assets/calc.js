@@ -345,6 +345,43 @@
         ],
         note: "This page prices one home per visit. For running a cleaning business, use the cleaning pricing calculator instead."
       };
+    },
+
+    lawnCare: function (i) {
+      var area = positive(i.lawnSqFt, "Lawn size");
+      var pace = positive(i.mowingRateSqFtPerHour, "Mowing pace");
+      var mowingHours = area / pace;
+      var trimMinutes = num(i.trimMinutes, "Trimming and edging minutes");
+      var driveMinutes = num(i.driveMinutes, "Drive minutes");
+      var totalHours = mowingHours + (trimMinutes + driveMinutes) / 60;
+      var labor = totalHours * num(i.laborRatePerHour, "Labor rate per hour");
+      var equipment = totalHours * num(i.equipmentPerHour, "Equipment cost per hour");
+      var fuel = num(i.fuelAndSupplies, "Fuel and supplies");
+      var overheadRate = pct(i.overhead, "Overhead");
+      var margin = pct(i.margin, "Profit margin");
+      var minimum = num(i.minimumCharge, "Minimum charge");
+      var visits = positive(i.visitsPerMonth, "Visits per month");
+      var base = labor + equipment + fuel;
+      var overhead = base * overheadRate;
+      var cost = base + overhead;
+      var price = Math.max(priceForMargin(cost, margin), minimum);
+      return {
+        headlineLabel: "Price per lawn care visit",
+        headline: price,
+        rows: [
+          money("Labor", labor),
+          money("Equipment", equipment),
+          money("Fuel and supplies", fuel),
+          money("Overhead", overhead),
+          money("Total cost per visit", cost),
+          money("Profit included in price", price - cost),
+          money("Monthly total at this frequency", price * visits),
+          money("Price per 1,000 square feet", price / (area / 1000)),
+          plain("Total time per visit", totalHours, " hours"),
+          plain("Mowing time", mowingHours, " hours")
+        ],
+        note: "The minimum charge protects small lawns, because drive time, unloading and trimming still happen however small the grass area is."
+      };
     }
 
   };
