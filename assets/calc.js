@@ -383,6 +383,62 @@
         note: "The minimum charge protects small lawns, because drive time, unloading and trimming still happen however small the grass area is."
       };
     }
+,
+    handyman: function (i) {
+      var jobHours = positive(i.jobHours, "Hours on site");
+      var driveMinutes = num(i.driveMinutes, "Drive minutes");
+      var totalHours = jobHours + driveMinutes / 60;
+      var labor = totalHours * num(i.laborRatePerHour, "Labor rate per hour");
+      var materials = num(i.materialsCost, "Materials cost");
+      var markup = pct(i.materialsMarkup, "Materials markup");
+      var overheadRate = pct(i.overhead, "Overhead");
+      var margin = pct(i.margin, "Profit margin");
+      var minimum = num(i.minimumCharge, "Minimum charge");
+      var laborWithOverhead = labor * (1 + overheadRate);
+      var laborPrice = priceForMargin(laborWithOverhead, margin);
+      var materialsCharged = materials * (1 + markup);
+      var price = Math.max(laborPrice + materialsCharged, minimum);
+      return {
+        headlineLabel: "Handyman job price",
+        headline: price,
+        rows: [
+          money("Labor", labor),
+          money("Overhead on labor", laborWithOverhead - labor),
+          money("Labor price with margin", laborPrice),
+          money("Materials charged", materialsCharged),
+          money("Profit included in labor price", laborPrice - laborWithOverhead),
+          money("Effective rate per hour on site", price / jobHours),
+          plain("Total time including drive", totalHours, " hours")
+        ],
+        note: "The minimum charge protects small jobs, because drive time, setup and tools still happen however small the task is."
+      };
+    },
+    dogGrooming: function (i) {
+      var minutes = positive(i.groomMinutes, "Groom time");
+      var hours = minutes / 60;
+      var labor = hours * num(i.laborRatePerHour, "Labor rate per hour");
+      var supplies = num(i.suppliesCost, "Supplies cost per dog");
+      var overhead = num(i.overheadPerDog, "Overhead per dog");
+      var margin = pct(i.margin, "Profit margin");
+      var minimum = num(i.minimumCharge, "Minimum charge");
+      var cost = labor + supplies + overhead;
+      var price = Math.max(priceForMargin(cost, margin), minimum);
+      return {
+        headlineLabel: "Dog grooming price",
+        headline: price,
+        rows: [
+          money("Labor", labor),
+          money("Supplies", supplies),
+          money("Overhead per dog", overhead),
+          money("Total cost per dog", cost),
+          money("Profit included in price", price - cost),
+          money("Profit per grooming hour", (price - cost) / hours),
+          money("Price per grooming hour", price / hours),
+          plain("Groom time", hours, " hours")
+        ],
+        note: "The minimum charge protects small or quick grooms, because booking, handling, setup and cleanup still happen however small the dog is."
+      };
+    }
 
   };
 
@@ -577,6 +633,11 @@
       b = valOf(/overhead/i);
       c = valOf(/profit/i);
       lA = "Direct"; lB = "Chair"; lC = "Profit";
+    } else if (type === "dogGrooming") {
+      a = valOf(/labor/i) + valOf(/supplies/i);
+      b = valOf(/overhead/i);
+      c = valOf(/profit included/i);
+      lA = "Direct"; lB = "Overhead"; lC = "Profit";
     } else if (type === "cleaning" || type === "house-cleaning") {
       a = valOf(/area charge|base cleaning/i) + valOf(/rooms/i) + valOf(/deep/i);
       b = valOf(/extras|supplies|travel|pet/i);

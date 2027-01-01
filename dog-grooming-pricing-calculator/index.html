@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a71">
+<title>Dog Grooming Pricing Calculator - Price From Your Costs</title>
+<meta name="description" content="Free dog grooming pricing calculator. Build a groom price from minutes on the table, labor rate, supplies, overhead per dog, margin and minimum charge.">
+<link rel="canonical" href="https://pricemyservice.app/dog-grooming-pricing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dog Grooming Pricing Calculator - Price From Your Costs">
+<meta property="og:description" content="Free dog grooming pricing calculator. Build a groom price from minutes on the table, labor rate, supplies, overhead per dog, margin and minimum charge.">
+<meta property="og:url" content="https://pricemyservice.app/dog-grooming-pricing-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/ui-layer.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Dog Grooming Pricing Calculator", "url": "https://pricemyservice.app/dog-grooming-pricing-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free dog grooming pricing calculator. Build a groom price from minutes on the table, labor rate, supplies, overhead per dog, margin and minimum charge.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I price a dog groom from my own costs?", "acceptedAnswer": {"@type": "Answer", "text": "Add your labor for the minutes on the table, the supplies used on that dog and your overhead per dog. That is your cost. Divide the cost by 1 minus your margin to get the price, and never let the price fall below your minimum charge."}}, {"@type": "Question", "name": "Why divide by 1 minus the margin instead of adding a markup?", "acceptedAnswer": {"@type": "Answer", "text": "Margin is profit as a share of the selling price. Adding 20 percent to cost leaves less than 20 percent of the price as profit. Dividing by 0.80 for a 20 percent margin leaves exactly that share of the price."}}, {"@type": "Question", "name": "How should dog size and coat type change the price?", "acceptedAnswer": {"@type": "Answer", "text": "Through time and supplies, not through a guessed multiplier. A larger dog or a thicker coat takes more minutes on the table and usually more shampoo, water and drying time, so enter the longer groom time and the real supplies cost for that dog."}}, {"@type": "Question", "name": "How is mobile grooming priced differently from a salon groom?", "acceptedAnswer": {"@type": "Answer", "text": "The formula is the same, but the overhead per dog changes. A mobile groomer loads fuel, vehicle costs and unpaid drive time into overhead or into the minutes, while a salon loads rent, utilities and laundry divided by the dogs groomed. Count drive time once, never twice."}}, {"@type": "Question", "name": "What if a dog is matted or takes longer than booked?", "acceptedAnswer": {"@type": "Answer", "text": "Agree before the groom how extra time will be priced, for example by the extra minutes at your labor rate. Then recheck the price with the real minutes. A clear policy agreed in advance protects both you and the owner."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Dog Grooming Pricing Calculator", "item": "https://pricemyservice.app/dog-grooming-pricing-calculator/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/favicon.svg"><meta property="og:image" content="https://pricemyservice.app/og-image.svg"><meta name="twitter:image" content="https://pricemyservice.app/og-image.svg"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="../">Price<span>MyService</span></a>
+<nav class="main" aria-label="Main">
+<a href="../">Home</a><a href="../#tools">Tools</a><a href="../about/">About</a><a href="../contact/">Contact</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; Dog Grooming Pricing Calculator</nav>
+<h1>Dog Grooming Pricing Calculator</h1>
+<p class="lede">What should you charge to groom one dog? Start with your own costs, not with a price copied from another salon. This calculator prices the minutes on the table at your labor rate, adds the supplies used on that dog and your overhead per dog, divides by 1 minus your margin, and protects small or quick grooms with a minimum charge. It also shows the profit per grooming hour, so you can see what the table really earns.</p>
+
+<section class="calc" aria-label="Calculator">
+<form class="panel" data-calc="dogGrooming">
+<h2>Enter your numbers</h2>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency" name="currency">
+<option value="USD" selected>USD ($)</option><option value="PKR">PKR (Rs)</option>
+<option value="EUR">EUR (&euro;)</option><option value="GBP">GBP (&pound;)</option>
+</select><p class="help">Enter every amount in the currency you select. The calculator changes the symbol only and does not convert amounts.</p></div>
+<div class="field"><label for="f-groomMinutes">Groom time (minutes)</label>
+<input type="number" id="f-groomMinutes" name="groomMinutes" value="90" step="5" min="0" inputmode="decimal">
+<p class="help">Minutes this dog is on your table, including bath, drying, clip, nails and cleanup between dogs.</p></div>
+<div class="field"><label for="f-laborRatePerHour">Labor rate per hour</label>
+<input type="number" id="f-laborRatePerHour" name="laborRatePerHour" value="25" step="0.01" min="0" inputmode="decimal">
+<p class="help">What each grooming hour must earn, including your own time if you groom the dog yourself.</p></div>
+<div class="field"><label for="f-suppliesCost">Supplies cost per dog</label>
+<input type="number" id="f-suppliesCost" name="suppliesCost" value="5" step="0.01" min="0" inputmode="decimal">
+<p class="help">Shampoo, conditioner, ear cleaner, blades, bandanas and other consumables used on this dog, at your cost.</p></div>
+<div class="field"><label for="f-overheadPerDog">Overhead per dog</label>
+<input type="number" id="f-overheadPerDog" name="overheadPerDog" value="8" step="0.01" min="0" inputmode="decimal">
+<p class="help">Rent or vehicle costs, utilities, insurance, laundry, booking tools and other running costs divided by the dogs you groom.</p></div>
+<div class="field"><label for="f-margin">Profit margin (%)</label>
+<input type="number" id="f-margin" name="margin" value="20" step="1" min="0" inputmode="decimal">
+<p class="help">Profit as a share of the selling price, not a markup on cost.</p></div>
+<div class="field"><label for="f-minimumCharge">Minimum charge</label>
+<input type="number" id="f-minimumCharge" name="minimumCharge" value="45" step="0.01" min="0" inputmode="decimal">
+<p class="help">The lowest price a groom can fall to, however small or quick the dog.</p></div>
+<p class="help">The starting values are an example so you can see how the calculator works. Replace them with your own real costs before quoting anyone.</p>
+</form>
+<div class="panel result" aria-live="polite">
+<h2>Your result</h2>
+<p class="headline-label" id="result-label">Result</p>
+<p class="headline" id="result-headline">-</p>
+<p class="error" id="result-error" hidden></p>
+<ul class="rows" id="result-rows"></ul>
+<p class="note" id="result-note"></p>
+<div class="btnrow"><button class="btn ghost" type="button" id="copy-btn">Copy result</button></div>
+</div>
+</section>
+
+<h2>How to use this calculator</h2>
+<p>Time one real groom of each kind you offer and use those minutes, not the slot length in your booking diary. Count the bath, drying, brushing, clipping, nails, ears, the tidy up between dogs and the minutes spent settling a nervous dog, because all of it is table time that no other dog can use. Then set your labor rate at what a grooming hour must earn. If you employ groomers, that is their pay plus the employer costs on top of it. If you groom alone, it is what you would need to be paid for the same skilled hour, not whatever a guessed price happens to leave behind. Add supplies at your real cost per dog. Work it out from what a bottle, a blade service or a box of consumables costs you divided by the dogs it serves, and use a higher figure for a large or double coated dog that uses more of everything. Overhead per dog is the step most guessed prices skip. Add up a month of rent or vehicle costs, utilities, water, laundry, insurance, phone and booking software, then divide by the dogs you realistically groom in that month. A quiet month spreads the same bills over fewer dogs, which is exactly why overhead belongs inside every price instead of being hoped for at the end of the month. Finally choose a margin and a minimum charge, read the breakdown, and check the profit per grooming hour. If that hourly profit is too thin to build the business, the answer is in the inputs: more minutes honestly counted, a labor rate that pays properly, or a margin you actually keep. Round the final price up to a clean figure at or above the calculated amount, and write down what the groom includes so add ons and extra time are agreed before the dog is on the table. Our <a href="../methodology/">methodology page</a> explains how every calculator on this site is built, and the <a href="../disclaimer/">disclaimer</a> explains its limits.</p>
+
+<h2>The formula, step by step</h2>
+<p>Labor = groom minutes / 60 x labor rate per hour</p>
+<p>Cost per dog = labor + supplies cost + overhead per dog</p>
+<p>Price before minimum = cost per dog / (1 - margin %)</p>
+<p>Groom price = the higher of price before minimum, and the minimum charge</p>
+<p>Profit included in price = groom price - cost per dog</p>
+<p>Profit per grooming hour = profit included in price / (groom minutes / 60)</p>
+<p>The order matters. Time comes first because grooming is selling skilled minutes on a table, and a dog that takes twice as long must carry roughly twice the labor or the day quietly earns half what the price list promised. Supplies and overhead are added as real amounts per dog, so a groom that uses more product or sits in an expensive salon shows that cost openly instead of hiding it in your pay. Margin uses division, because margin is a share of the selling price: adding twenty percent to cost and keeping twenty percent of the price are different numbers, and only the second leaves the margin you chose. The minimum charge sits underneath everything as a floor, because booking, handling, bathing setup and cleanup happen even for the smallest dog. The profit per grooming hour line is your reality check. Two grooms can show the same profit while one ties up the table for twice as long, and only the hourly figure tells you which dog your schedule should want more of.</p>
+
+<h2>Worked example</h2>
+<p>Example only: a groom takes 90 minutes on the table and labor is priced at 25 per hour, so labor is 90 / 60 x 25 = 37.50. Supplies cost 5 and overhead per dog is 8, so the cost per dog is 37.50 + 5 + 8 = 50.50. A 20 percent margin means dividing by 1 - 0.20 = 0.80, so the price is 50.50 / 0.80 = 63.125, which rounds to 63.13. That is above the 45 minimum charge in this example, so the minimum does not change the price. Profit included in the price is 63.125 - 50.50 = 12.625, about 12.63, and over 1.5 grooming hours that is about 8.42 profit per grooming hour. The price per grooming hour is 63.125 / 1.5, about 42.08.</p>
+<p>Use the example as a map, not as a price to copy. Your minutes, labor rate, supplies and overhead are different, and the same formula with your numbers may produce a higher or lower figure. Both outcomes are useful. A higher figure tells you what sustainable grooming really costs in your salon or van. A lower figure built from genuinely faster hands or lower overhead is a real advantage rather than an accident. If an owner asks why a groom costs what it does, the breakdown gives you a calm answer: this much table time, these supplies, this share of keeping the doors open.</p>
+
+<h2>Size and coat: price the minutes, not a guess</h2>
+<p>Size and coat change a groom mainly by changing the minutes and the supplies. A small short coated dog that stands calmly is a different job from a large double coated dog that needs long drying and heavy brushing, even if both bookings say full groom. The table below is an example planning guide only. It is not a market survey and it is not a price list. Replace every range with minutes from your own timed grooms, then run each row through the calculator with your labor rate, supplies and overhead to build a price list that matches your costs.</p>
+<table>
+<thead><tr><th>Example dog</th><th>Example groom minutes</th><th>What usually drives the time</th></tr></thead>
+<tbody>
+<tr><td>Small, short coat</td><td>45 to 60</td><td>Quick bath and dry, little clipping</td></tr>
+<tr><td>Small, long or double coat</td><td>60 to 90</td><td>Brushing out, drying and scissor work</td></tr>
+<tr><td>Medium, short coat</td><td>60 to 90</td><td>More coat to wash and dry, nails and ears</td></tr>
+<tr><td>Medium, long or double coat</td><td>90 to 120</td><td>De shedding, drying time and coat work</td></tr>
+<tr><td>Large, short coat</td><td>90 to 120</td><td>Handling, bath volume and drying a big coat</td></tr>
+<tr><td>Large, long or double coat</td><td>120 to 180</td><td>Long drying, brushing and clipping over a large area</td></tr>
+<tr><td>Giant breed or heavy matting</td><td>180 or more</td><td>Coat condition, breaks for the dog and extra handling</td></tr>
+</tbody>
+</table>
+<p>Temperament belongs in the minutes too. A dog that needs slow handling, breaks or a second pair of hands takes real table time, and pricing that time openly is fairer than rushing the dog or absorbing the loss. The same applies to coat condition: a maintained coat on a regular schedule and a neglected coat booked once a year are not the same groom, and your price list can say so in plain words.</p>
+
+<h2>Add ons: price the extra minutes and supplies</h2>
+<p>De matting, de shedding treatments, flea baths, teeth brushing, nail grinding, paw balm and special shampoos all add either minutes, supplies or both. Price them the same way as the groom itself. Estimate the extra minutes, add them to the groom time or run the calculator again for the add on alone, and add the extra product cost to supplies. An add on priced from its real minutes stays profitable on a large dog and a small dog alike, while a flat guessed add on fee quietly loses money whenever the dog is big, matted or slow to dry. Write the add on list with what each one includes, and agree matting charges before you start, including when a coat must be clipped short for the dog comfort instead of brushed out.</p>
+
+<h2>Mobile grooming versus salon grooming</h2>
+<p>The formula does not change between a van and a salon, but the overhead per dog and the honest minutes do. A mobile groomer carries fuel, vehicle insurance, water, power and repairs, and grooms fewer dogs in a day because driving sits between every appointment. Those costs belong in overhead per dog, and the drive minutes belong either in the groom minutes or inside that overhead figure, counted once and never twice. A salon groomer carries rent, utilities, laundry and reception time, divided by the dogs groomed in the same period. Either way, overhead per dog rises when the diary is half empty, which is why a price built only on labor and shampoo looks fine on a full day and fails across a quiet month. If you run both a salon and a van, work out two overhead figures and price each service from its own costs.</p>
+
+<h2>Why a minimum charge protects the groom</h2>
+<p>Every booking carries fixed work: messages, check in, handling, bath setup, cleaning the tub and table, and payment. A very small or very quick groom still uses a slot that another dog could have taken. The minimum charge is the floor that covers that fixed work and stops the smallest grooms becoming the least profitable ones on the schedule. Set it from your own costs before any negotiation begins, and if an owner asks for less, reduce the service with open eyes instead of silently cutting your own pay.</p>
+
+<h2>Common pricing mistakes to avoid</h2>
+<h3>1. Copying another groomer price list</h3>
+<p>Their rent, speed, staff pay and diary are not yours. A copied price can be too low for your costs or too high for your area, and you cannot explain either one.</p>
+<h3>2. Pricing by breed name alone</h3>
+<p>Two dogs of the same breed can differ hugely in size, coat condition and behavior. Breed is a starting guess; minutes on the table are the real cost.</p>
+<h3>3. Forgetting overhead per dog</h3>
+<p>Rent or the van, water, laundry and insurance arrive whether the diary is full or not. If no groom carries a share of them, your labor pay does.</p>
+<h3>4. Adding a markup and calling it margin</h3>
+<p>Adding 20 percent to cost leaves about 16.7 percent of the price as profit, not 20 percent. Divide by 1 minus the margin to keep the share you chose.</p>
+<h3>5. Free extra time for matting and behavior</h3>
+<p>Extra brushing, slow handling and breaks are skilled minutes. Agree in advance how extra time is priced so a hard groom is paid work, not a favor.</p>
+
+<h2>Before you quote: a short checklist</h2>
+<p>Check that the minutes come from timed grooms and include bath, drying, nails, ears and cleanup between dogs. Check that your labor rate pays properly for skilled time, that supplies are at real cost for a dog of that size and coat, and that overhead per dog is not zero just because it is hard to see. Decide your margin and minimum charge before the conversation starts. Agree in writing what the groom includes, which add ons cost extra, how matting and extra time will be priced, and what happens with late collection or a cancelled slot. Keep a record of the quote and the real minutes afterwards; that record makes the next price list faster, fairer and more accurate.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How do I price a dog groom from my own costs?</summary><p>Add your labor for the minutes on the table, the supplies used on that dog and your overhead per dog. That is your cost. Divide the cost by 1 minus your margin to get the price, and never let the price fall below your minimum charge.</p></details><details><summary>Why divide by 1 minus the margin instead of adding a markup?</summary><p>Margin is profit as a share of the selling price. Adding 20 percent to cost leaves less than 20 percent of the price as profit. Dividing by 0.80 for a 20 percent margin leaves exactly that share of the price.</p></details><details><summary>How should dog size and coat type change the price?</summary><p>Through time and supplies, not through a guessed multiplier. A larger dog or a thicker coat takes more minutes on the table and usually more shampoo, water and drying time, so enter the longer groom time and the real supplies cost for that dog.</p></details><details><summary>How is mobile grooming priced differently from a salon groom?</summary><p>The formula is the same, but the overhead per dog changes. A mobile groomer loads fuel, vehicle costs and unpaid drive time into overhead or into the minutes, while a salon loads rent, utilities and laundry divided by the dogs groomed. Count drive time once, never twice.</p></details><details><summary>What if a dog is matted or takes longer than booked?</summary><p>Agree before the groom how extra time will be priced, for example by the extra minutes at your labor rate. Then recheck the price with the real minutes. A clear policy agreed in advance protects both you and the owner.</p></details>
+<h2>Related pricing tools</h2>
+<div class="grid"><article class="card"><span class="tag">Beauty</span><h3><a href="../salon-pricing-calculator/">Salon Pricing Calculator</a></h3><a class="go" href="../salon-pricing-calculator/">Open calculator</a></article><article class="card"><span class="tag">Home services</span><h3><a href="../house-cleaning-price-calculator/">House Cleaning Price Calculator</a></h3><a class="go" href="../house-cleaning-price-calculator/">Open calculator</a></article><article class="card"><span class="tag">Freelancing</span><h3><a href="../freelancer-hourly-rate-calculator/">Freelancer Hourly Rate Calculator</a></h3><a class="go" href="../freelancer-hourly-rate-calculator/">Open calculator</a></article></div>
+
+<div class="notice"><p><strong>About this tool.</strong> Built by Zawar Haider, a web designer and front-end developer. See the <a href="../about/">about page</a> or visit <a href="https://zawar.me/">zawar.me</a>. This calculator uses only the numbers you enter. It does not claim any market price, average or statistic, and every worked example on this page is labeled as an example.</p></div>
+</main>
+<footer class="site"><div class="wrap footer-grid">
+<div><h3>PriceMyService</h3>
+<p>Free calculators that build prices from your own costs. No sign up, no invented market prices, and every example is labeled as an example.</p>
+<p>Built by Zawar Haider, web designer and front-end developer. Portfolio: <a href="https://zawar.me/">zawar.me</a></p></div>
+<div><h3>All tools</h3><ul><li><a href="../cake-pricing-calculator/">Cake Pricing Calculator</a></li><li><a href="../salon-pricing-calculator/">Salon Pricing Calculator</a></li><li><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></li><li><a href="../plumber-flat-rate-calculator/">Plumber Flat-Rate Calculator</a></li><li><a href="../bakery-pricing-calculator/">Bakery Pricing Calculator</a></li><li><a href="../restaurant-menu-pricing-calculator/">Restaurant Menu Pricing Calculator</a></li><li><a href="../dental-treatment-cost-estimator/">Dental Treatment Cost Estimator</a></li><li><a href="../toy-store-pricing-calculator/">Toy Store Pricing and Margin Calculator</a></li><li><a href="../commercial-cleaning-quote-calculator/">Commercial Cleaning Quote Calculator</a></li><li><a href="../freelancer-hourly-rate-calculator/">Freelancer Hourly Rate Calculator</a></li><li><a href="../pressure-washing-pricing-calculator/">Pressure Washing Pricing Calculator</a></li><li><a href="../house-cleaning-price-calculator/">House Cleaning Price Calculator</a></li><li><a href="../lawn-care-pricing-calculator/">Lawn Care Pricing Calculator</a></li><li><a href="../handyman-pricing-calculator/">Handyman Pricing Calculator</a></li><li><a href="../dog-grooming-pricing-calculator/">Dog Grooming Pricing Calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../">Home</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../methodology/">Methodology</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/calc.js" defer></script>
+</body>
+</html>

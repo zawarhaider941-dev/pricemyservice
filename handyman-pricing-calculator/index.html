@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a71">
+<title>Handyman Pricing Calculator - Hourly and Job Price</title>
+<meta name="description" content="Free handyman pricing calculator. Build a job price from hours on site, drive time, labor rate, materials, markup, overhead, margin and a minimum charge.">
+<link rel="canonical" href="https://pricemyservice.app/handyman-pricing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Handyman Pricing Calculator - Hourly and Job Price">
+<meta property="og:description" content="Free handyman pricing calculator. Build a job price from hours on site, drive time, labor rate, materials, markup, overhead, margin and a minimum charge.">
+<meta property="og:url" content="https://pricemyservice.app/handyman-pricing-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/ui-layer.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Handyman Pricing Calculator", "url": "https://pricemyservice.app/handyman-pricing-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free handyman pricing calculator. Build a job price from hours on site, drive time, labor rate, materials, markup, overhead, margin and a minimum charge.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Zawar Haider", "url": "https://zawar.me/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should drive time be in the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Minutes spent driving to and from a job are working minutes that no other customer pays for. Use the drive time this job really adds to your day."}}, {"@type": "Question", "name": "Why is there a minimum charge?", "acceptedAnswer": {"@type": "Answer", "text": "A very small job still takes drive time, setup and tools. The minimum charge stops the price falling below what showing up costs you."}}, {"@type": "Question", "name": "Why mark up materials?", "acceptedAnswer": {"@type": "Answer", "text": "The markup covers sourcing trips, handling, wrong parts and warranty returns. Without it, that work and risk come out of your labor pay."}}, {"@type": "Question", "name": "Hourly or flat price for the customer?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator builds the price from hours either way. You can present it as a flat job price for defined work, which customers usually prefer, while keeping the hourly breakdown for yourself."}}, {"@type": "Question", "name": "What if the job takes longer than estimated?", "acceptedAnswer": {"@type": "Answer", "text": "Agree in writing before starting how extra time and hidden problems will be priced. Then a longer job is a conversation you already had, not a surprise bill."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pricemyservice.app/"}, {"@type": "ListItem", "position": 2, "name": "Handyman Pricing Calculator", "item": "https://pricemyservice.app/handyman-pricing-calculator/"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/favicon.svg"><meta property="og:image" content="https://pricemyservice.app/og-image.svg"><meta name="twitter:image" content="https://pricemyservice.app/og-image.svg"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="../">Price<span>MyService</span></a>
+<nav class="main" aria-label="Main">
+<a href="../">Home</a><a href="../#tools">Tools</a><a href="../about/">About</a><a href="../contact/">Contact</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> &rsaquo; Handyman Pricing Calculator</nav>
+<h1>Handyman Pricing Calculator</h1>
+<p class="lede">How much should a handyman job cost when every job is different? Start with your own time, not with a rate copied from another business. This calculator adds hours on site and drive time, prices that labor with overhead and margin, adds materials with your markup, and protects small jobs with a minimum charge.</p>
+
+<section class="calc" aria-label="Calculator">
+<form class="panel" data-calc="handyman">
+<h2>Enter your numbers</h2>
+<div class="field"><label for="currency">Currency</label>
+<select id="currency" name="currency">
+<option value="USD" selected>USD ($)</option><option value="PKR">PKR (Rs)</option>
+<option value="EUR">EUR (&euro;)</option><option value="GBP">GBP (&pound;)</option>
+</select><p class="help">Enter every amount in the currency you select. The calculator changes the symbol only and does not convert amounts.</p></div>
+<div class="field"><label for="f-jobHours">Hours on site</label>
+<input type="number" id="f-jobHours" name="jobHours" value="3" step="0.25" min="0" inputmode="decimal">
+<p class="help">Working time at the property, including setup and cleanup.</p></div>
+<div class="field"><label for="f-driveMinutes">Drive time (minutes)</label>
+<input type="number" id="f-driveMinutes" name="driveMinutes" value="30" step="1" min="0" inputmode="decimal">
+<p class="help">Round trip driving this job adds to your day.</p></div>
+<div class="field"><label for="f-laborRatePerHour">Labor rate per hour</label>
+<input type="number" id="f-laborRatePerHour" name="laborRatePerHour" value="40" step="0.01" min="0" inputmode="decimal">
+<p class="help">What each working hour must earn, including your own time.</p></div>
+<div class="field"><label for="f-materialsCost">Materials cost</label>
+<input type="number" id="f-materialsCost" name="materialsCost" value="60" step="0.01" min="0" inputmode="decimal">
+<p class="help">Parts and consumables you buy for this job, at your cost.</p></div>
+<div class="field"><label for="f-materialsMarkup">Materials markup (%)</label>
+<input type="number" id="f-materialsMarkup" name="materialsMarkup" value="20" step="1" min="0" inputmode="decimal">
+<p class="help">Added on materials for sourcing, warranty risk and handling.</p></div>
+<div class="field"><label for="f-overhead">Overhead (%)</label>
+<input type="number" id="f-overhead" name="overhead" value="10" step="1" min="0" inputmode="decimal">
+<p class="help">Insurance, phone, software, vehicle and other running costs as a share of labor.</p></div>
+<div class="field"><label for="f-margin">Profit margin (%)</label>
+<input type="number" id="f-margin" name="margin" value="20" step="1" min="0" inputmode="decimal">
+<p class="help">Profit as a share of the labor price, not a markup on cost.</p></div>
+<div class="field"><label for="f-minimumCharge">Minimum charge</label>
+<input type="number" id="f-minimumCharge" name="minimumCharge" value="95" step="0.01" min="0" inputmode="decimal">
+<p class="help">The lowest price a job can fall to, however small the task.</p></div>
+<p class="help">The starting values are an example so you can see how the calculator works. Replace them with your own real costs before quoting anyone.</p>
+</form>
+<div class="panel result" aria-live="polite">
+<h2>Your result</h2>
+<p class="headline-label" id="result-label">Result</p>
+<p class="headline" id="result-headline">-</p>
+<p class="error" id="result-error" hidden></p>
+<ul class="rows" id="result-rows"></ul>
+<p class="note" id="result-note"></p>
+<div class="btnrow"><button class="btn ghost" type="button" id="copy-btn">Copy result</button></div>
+</div>
+</section>
+
+<h2>How to use this calculator</h2>
+<p>Start with the job itself. Estimate the hours on site honestly, including setup, protecting floors, the repair itself and cleanup, because customers remember the finished result while your day is spent on all of it. Add the drive minutes this job really adds, not the distance on a map: a small repair across town can consume more unpaid time than the repair itself. Then enter what one working hour must earn. That labor rate is your pay for skilled time, so set it at a level you would accept from an employer for the same work, not at whatever a guessed quote leaves behind. Enter materials at your real cost and choose a markup that covers sourcing trips, wrong parts and warranty returns. Overhead then carries insurance, phone, software and vehicle costs, and margin builds profit into the labor price. Read the breakdown before quoting. If the price feels high, find which line drives it instead of silently cutting your own pay. Round the final figure up to a clean price at or above the calculated amount, and write down exactly what the job includes and what it does not. Our <a href="../methodology/">methodology page</a> explains how every calculator on this site is built, and the <a href="../disclaimer/">disclaimer</a> explains its limits.</p>
+
+<h2>The formula, step by step</h2>
+<p>Total hours = hours on site + drive minutes / 60</p>
+<p>Labor = total hours x labor rate per hour</p>
+<p>Labor with overhead = labor x (1 + overhead %)</p>
+<p>Labor price = labor with overhead / (1 - margin %)</p>
+<p>Materials charged = materials cost x (1 + materials markup %)</p>
+<p>Job price = the higher of labor price + materials charged, and the minimum charge</p>
+<p>Effective rate per hour on site = job price / hours on site</p>
+<p>The order matters. Time comes first because handyman work is mostly selling skilled minutes, and drive minutes are working minutes that no other customer pays for. Overhead is added to labor so every job carries its share of the bills that arrive whether the phone rings or not. Margin uses division, because margin is a share of the selling price: adding twenty percent to cost and keeping twenty percent of the price are different numbers, and only the second leaves the margin you chose. Materials stay separate with their own markup, so a job with expensive parts does not distort your labor rate and a labor heavy job does not hide inside a parts bill. The minimum charge sits underneath everything as a floor, because showing up, diagnosing and setting up costs the same for a ten minute fix as for an hour of work. Change one input at a time and watch the breakdown; you will quickly learn whether time, driving or materials drives your price most on a given job.</p>
+
+<h2>Worked example</h2>
+<p>Example only: a job takes 3 hours on site with 30 drive minutes, so total time is 3.5 hours. Labor at 40 per hour comes to 140. Overhead at 10 percent brings labor to 154, and a 20 percent margin means dividing by 0.80, which gives a labor price of 192.50. Materials cost 60 with a 20 percent markup, so materials charged are 72. The job price is 264.50, above the 95 minimum charge in this example, and the effective rate works out to about 88.17 per hour on site.</p>
+<p>Use the example as a map, not as a price to copy. Your labor rate, drive times, overhead and materials are different, and the same formula with your numbers may produce a higher or lower figure. Both outcomes are useful. A higher figure tells you what sustainable work really costs. A lower figure built from a genuinely shorter drive or faster hands is a real advantage rather than an accident. If a customer asks why the price is what it is, the breakdown gives you a calm answer: this much time, this much driving, these materials.</p>
+
+<h2>What affects the price most</h2>
+<h3>Time on site, honestly counted</h3>
+<p>Setup, access, protecting surfaces and cleanup are part of the job even though they are not the repair. Jobs behind furniture, in tight spaces or in older homes take longer than the same task in an open room. Estimate from similar finished jobs, not from your fastest day.</p>
+<h3>Drive time and job density</h3>
+<p>Two small jobs in the same street can share one trip, while one small job across town carries the whole drive alone. Drive minutes are working minutes, and a job that sits alone on the map must carry its own trip in its price or in a minimum charge.</p>
+<h3>Materials and markup</h3>
+<p>Parts cost money before the job starts and sometimes come back under warranty. A markup covers sourcing, handling and that risk. Keeping materials as their own line also stops a cheap parts bill from making skilled labor look overpriced.</p>
+<h3>Uncertainty inside walls and floors</h3>
+<p>Some repairs hide rot, old wiring or previous bad work. When the scope cannot be seen, quote the visible work clearly and agree in writing how hidden problems will be priced before you open anything up.</p>
+
+<h2>Common pricing mistakes to avoid</h2>
+<h3>1. Quoting only the repair minutes</h3>
+<p>Driving, setup and cleanup are working time. If no customer pays for them, your labor rate quietly absorbs them and the day earns less than the quotes promised.</p>
+<h3>2. No minimum charge</h3>
+<p>Small jobs still need a trip, tools and setup. Without a floor, the smallest jobs become the least profitable ones on the schedule.</p>
+<h3>3. Materials at cost</h3>
+<p>Sourcing trips, wrong parts and warranty returns are real costs. Selling materials at cost gives that work away on every job.</p>
+<h3>4. Copying another handyman rate</h3>
+<p>Their rent, vehicle, insurance and speed are not yours. A copied rate can be too low for your costs or too high for your market, and you cannot explain either one.</p>
+<h3>5. Open ended scope</h3>
+<p>A vague quote invites extra tasks at the same price. Write what is included, what is not, and how additions will be priced before work starts.</p>
+
+<h2>Before you quote: a short checklist</h2>
+<p>Check that hours on site include setup and cleanup, and that drive time reflects the real round trip. Check that your labor rate pays you a rate you would accept from an employer, that materials are at real cost with a markup you chose, and that overhead is not zero just because it is hard to see. Decide your minimum charge before any negotiation begins. If a customer asks for less, reduce scope with open eyes instead of silently cutting your own pay. Agree in writing what the job includes, how hidden problems will be handled, and when payment is due. Keep a record of the quote and the real time afterwards; that record makes the next quote faster and more accurate.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Should drive time be in the price?</summary><p>Yes. Minutes spent driving to and from a job are working minutes that no other customer pays for. Use the drive time this job really adds to your day.</p></details><details><summary>Why is there a minimum charge?</summary><p>A very small job still takes drive time, setup and tools. The minimum charge stops the price falling below what showing up costs you.</p></details><details><summary>Why mark up materials?</summary><p>The markup covers sourcing trips, handling, wrong parts and warranty returns. Without it, that work and risk come out of your labor pay.</p></details><details><summary>Hourly or flat price for the customer?</summary><p>This calculator builds the price from hours either way. You can present it as a flat job price for defined work, which customers usually prefer, while keeping the hourly breakdown for yourself.</p></details><details><summary>What if the job takes longer than estimated?</summary><p>Agree in writing before starting how extra time and hidden problems will be priced. Then a longer job is a conversation you already had, not a surprise bill.</p></details>
+<h2>Related pricing tools</h2>
+<div class="grid"><article class="card"><span class="tag">Trades</span><h3><a href="../plumber-flat-rate-calculator/">Plumber Flat-Rate Calculator</a></h3><a class="go" href="../plumber-flat-rate-calculator/">Open calculator</a></article><article class="card"><span class="tag">Home services</span><h3><a href="../lawn-care-pricing-calculator/">Lawn Care Pricing Calculator</a></h3><a class="go" href="../lawn-care-pricing-calculator/">Open calculator</a></article><article class="card"><span class="tag">Home services</span><h3><a href="../pressure-washing-pricing-calculator/">Pressure Washing Pricing Calculator</a></h3><a class="go" href="../pressure-washing-pricing-calculator/">Open calculator</a></article></div>
+
+<div class="notice"><p><strong>About this tool.</strong> Built by Zawar Haider, a web designer and front-end developer. See the <a href="../about/">about page</a> or visit <a href="https://zawar.me/">zawar.me</a>. This calculator uses only the numbers you enter. It does not claim any market price, average or statistic, and every worked example on this page is labeled as an example.</p></div>
+</main>
+<footer class="site"><div class="wrap footer-grid">
+<div><h3>PriceMyService</h3>
+<p>Free calculators that build prices from your own costs. No sign up, no invented market prices, and every example is labeled as an example.</p>
+<p>Built by Zawar Haider, web designer and front-end developer. Portfolio: <a href="https://zawar.me/">zawar.me</a></p></div>
+<div><h3>All tools</h3><ul><li><a href="../cake-pricing-calculator/">Cake Pricing Calculator</a></li><li><a href="../salon-pricing-calculator/">Salon Pricing Calculator</a></li><li><a href="../cleaning-pricing-calculator/">Cleaning Pricing Calculator</a></li><li><a href="../plumber-flat-rate-calculator/">Plumber Flat-Rate Calculator</a></li><li><a href="../bakery-pricing-calculator/">Bakery Pricing Calculator</a></li><li><a href="../restaurant-menu-pricing-calculator/">Restaurant Menu Pricing Calculator</a></li><li><a href="../dental-treatment-cost-estimator/">Dental Treatment Cost Estimator</a></li><li><a href="../toy-store-pricing-calculator/">Toy Store Pricing and Margin Calculator</a></li><li><a href="../commercial-cleaning-quote-calculator/">Commercial Cleaning Quote Calculator</a></li><li><a href="../freelancer-hourly-rate-calculator/">Freelancer Hourly Rate Calculator</a></li><li><a href="../pressure-washing-pricing-calculator/">Pressure Washing Pricing Calculator</a></li><li><a href="../house-cleaning-price-calculator/">House Cleaning Price Calculator</a></li><li><a href="../lawn-care-pricing-calculator/">Lawn Care Pricing Calculator</a></li><li><a href="../handyman-pricing-calculator/">Handyman Pricing Calculator</a></li><li><a href="../dog-grooming-pricing-calculator/">Dog Grooming Pricing Calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="../">Home</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../methodology/">Methodology</a></li>
+</ul></div>
+</div></footer>
+<script src="../assets/calc.js" defer></script>
+</body>
+</html>
